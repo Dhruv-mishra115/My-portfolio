@@ -1,0 +1,52 @@
+.global-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10000;
+  width: 22px;
+  height: 22px;
+  border: 1px solid rgba(226, 195, 157, 0.9);
+  border-radius: 50%;
+  background: rgba(226, 195, 157, 0.012);
+  box-shadow: 0 0 7px rgba(226, 195, 157, 0.2), inset 0 0 3px rgba(226, 195, 157, 0.05);
+  opacity: 0;
+  pointer-events: none;
+  translate: -50% -50%;
+  will-change: transform, opacity;
+  transition:
+    width 190ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 190ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 160ms ease,
+    border-color 190ms ease,
+    box-shadow 190ms ease,
+    scale 140ms ease;
+}
+
+.global-cursor.is-visible { opacity: 1; }
+
+.global-cursor.is-interactive {
+  width: 31px;
+  height: 31px;
+  border-color: rgba(247, 222, 190, 0.98);
+  box-shadow: 0 0 10px rgba(226, 195, 157, 0.34), inset 0 0 4px rgba(226, 195, 157, 0.08);
+}
+
+.global-cursor.is-pressed { scale: 0.78; }
+
+.global-cursor.is-pressed::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border: 1px solid rgba(226, 195, 157, 0.72);
+  border-radius: inherit;
+  animation: cursor-click-ripple 420ms ease-out both;
+}
+
+@keyframes cursor-click-ripple {
+  from { opacity: 0.68; transform: scale(0.9); }
+  to { opacity: 0; transform: scale(1.65); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .global-cursor { display: none !important; }
+}

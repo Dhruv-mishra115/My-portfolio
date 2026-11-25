@@ -1,0 +1,67 @@
+.hero-scene {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: auto;
+  background: radial-gradient(ellipse at 74% 48%, rgba(90, 24, 29, 0.22), transparent 36%);
+}
+
+.hero-scene canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-scene-fallback {
+  position: absolute;
+  top: 50%;
+  left: 76%;
+  width: min(42vw, 420px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+}
+
+.hero-scene-fallback-ring {
+  position: absolute;
+  width: 76%;
+  height: 76%;
+  border: 1px solid rgba(215, 71, 71, 0.48);
+  border-radius: 50%;
+  transform: rotate(34deg) scaleY(0.72);
+}
+
+.hero-scene-fallback-ring + .hero-scene-fallback-ring {
+  width: 58%;
+  height: 88%;
+  border-color: rgba(232, 218, 217, 0.24);
+  transform: rotate(-34deg) scaleY(0.74);
+}
+
+.hero-scene-fallback-core {
+  width: 30%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(241, 106, 106, 0.7);
+  border-radius: 50%;
+  color: #f2dedc;
+  background: radial-gradient(circle, rgba(124, 43, 48, 0.88), rgba(24, 18, 21, 0.96));
+  box-shadow: 0 0 38px rgba(215, 71, 71, 0.18), inset 0 0 20px rgba(215, 71, 71, 0.16);
+  font-family: var(--mono, monospace);
+  font-size: clamp(18px, 2.4vw, 28px);
+}
+
+@media (max-width: 850px) {
+  .hero-scene {
+    opacity: 0.68;
+  }
+}
+
+@media (max-width: 650px) {
+  .hero-scene {
+    display: none;
+  }
+}

@@ -1,0 +1,97 @@
+.about-section {
+  padding: 78px 0 86px;
+  border-top: 1px solid var(--border);
+}
+
+.about-heading { margin-bottom: 36px; }
+.about-heading .eyebrow { margin-bottom: 17px; }
+.about-heading-row { display: flex; align-items: end; justify-content: space-between; gap: 28px; }
+.about-heading h2 { margin: 0; color: var(--text); font-size: clamp(40px, 7vw, 76px); line-height: .95; letter-spacing: -.075em; }
+.about-subtitle { max-width: 390px; margin: 0 0 3px; color: var(--muted); font-size: 14px; line-height: 1.65; }
+
+.about-layout { display: grid; grid-template-columns: minmax(260px, .82fr) minmax(0, 1.18fr); align-items: center; gap: clamp(40px, 6vw, 88px); }
+.about-portrait-frame { position: relative; isolation: isolate; width: min(100%, 410px); aspect-ratio: 4 / 5; justify-self: center; margin: 0; filter: drop-shadow(0 20px 30px rgba(0,0,0,.3)); }
+.about-portrait-image { position: absolute; z-index: 0; inset: 4px; overflow: hidden; clip-path: polygon(8% 0, 90% 0, 100% 8%, 100% 92%, 92% 100%, 8% 100%, 0 92%, 0 8%); background: #171214; }
+.about-portrait-image::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(16,13,14,.06) 46%, rgba(16,13,14,.4) 100%), linear-gradient(90deg, rgba(105,31,34,.1), transparent 40% 78%, rgba(191,57,48,.08)); }
+.about-portrait-image img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 48%; transition: transform 550ms cubic-bezier(.22,1,.36,1); }
+.about-frame-details { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.about-frame-outer-line, .about-frame-inner-line, .about-frame-accent-line, .about-frame-joints { fill: none; vector-effect: non-scaling-stroke; }
+.about-frame-outer-line { stroke: url(#about-frame-metal); stroke-width: 1.8; filter: url(#about-frame-glow); }
+.about-frame-inner-line { stroke: rgba(239,199,145,.46); stroke-width: .8; }
+.about-frame-accent-line { stroke: rgba(234,177,119,.82); stroke-width: 1.8; stroke-linecap: square; filter: drop-shadow(0 0 3px rgba(227,144,90,.35)); }
+.about-frame-joints { stroke: rgba(217,164,119,.55); stroke-width: 1; }
+.about-frame-light { fill: #f0cb8b; filter: url(#about-frame-glow); }
+.about-frame-light-red { fill: #f06454; }
+.about-portrait-caption { position: absolute; z-index: 2; right: 4px; bottom: 4px; left: 4px; min-height: 43px; padding: 0 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; color: #e9d7c2; background: linear-gradient(90deg, rgba(20,15,16,.92), rgba(35,19,20,.77)); clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); font-family: var(--mono); font-size: 8px; letter-spacing: .75px; }
+.about-portrait-caption span:last-child { color: #c99f76; }
+.about-portrait-frame:hover .about-portrait-image img { transform: scale(1.012); }
+
+.about-story { min-width: 0; display: grid; gap: clamp(30px, 4vw, 48px); }
+.about-introduction { max-width: 720px; padding-left: clamp(16px, 2vw, 24px); border-left: 2px solid rgba(215,71,71,.64); }
+.about-kicker { display: inline-block; margin-bottom: 12px; color: #d4a975; font-family: var(--mono); font-size: 9px; letter-spacing: 1.2px; }
+.about-lead { margin: 0; color: var(--text); font-size: clamp(18px, 2vw, 23px); line-height: 1.48; letter-spacing: -.03em; }
+.about-experience { margin: 15px 0 0; color: var(--muted); font-size: 13px; line-height: 1.75; }
+.about-skills { margin: 17px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 7px; list-style: none; }
+.about-skills li { padding: 6px 9px; border: 1px solid rgba(222,174,132,.2); color: #cbc5c6; background: rgba(255,255,255,.025); font-family: var(--mono); font-size: 9px; line-height: 1.3; }
+
+.about-journey { min-width: 0; }
+.about-journey-heading-row { margin-bottom: 17px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.about-journey-heading { margin: 0; color: var(--muted); font-family: var(--mono); font-size: 10px; font-weight: 400; letter-spacing: 1.1px; }
+.about-journey-index, .approach-index { color: #777176; font-family: var(--mono); font-size: 8px; letter-spacing: .85px; }
+.journey-timeline { margin: 0; padding: 0; list-style: none; }
+.journey-step { position: relative; min-height: 80px; padding: 0 0 19px 47px; display: grid; grid-template-columns: minmax(0,1fr); transition: transform 200ms ease; }
+.journey-step:not(:last-child)::before { content: ""; position: absolute; top: 25px; bottom: 0; left: 12px; width: 1px; background: linear-gradient(180deg, rgba(215,71,71,.62), rgba(213,169,124,.22) 58%, rgba(255,255,255,.06)); }
+.journey-marker { position: absolute; top: 0; left: 0; width: 26px; height: 26px; display: grid; place-items: center; border: 1px solid rgba(216,159,115,.6); color: #e5b894; background: radial-gradient(circle at 35% 30%, rgba(124,47,48,.82), #181517 72%); box-shadow: inset 0 0 0 3px rgba(255,255,255,.018); font-family: var(--mono); font-size: 8px; transition: border-color 200ms ease, box-shadow 200ms ease, color 200ms ease; }
+.journey-label { color: var(--accent); font-family: var(--mono); font-size: 9px; letter-spacing: .7px; text-transform: uppercase; }
+.journey-copy h4 { margin: 5px 0 4px; color: var(--text); font-size: 15px; line-height: 1.4; font-weight: 500; }
+.journey-copy p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.55; }
+.journey-step:hover { transform: translateX(3px); }
+.journey-step:hover .journey-marker { border-color: #e9c18d; color: #ffe0b6; box-shadow: 0 0 13px rgba(215,71,71,.2), 0 0 7px rgba(232,190,136,.16); }
+
+.about-approach { margin-top: clamp(42px, 6vw, 72px); padding-top: 25px; border-top: 1px solid var(--border); }
+.about-approach-heading { margin-bottom: 15px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.about-approach-heading .eyebrow { margin: 0; }
+.about-approach-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
+.about-approach-card { position: relative; min-width: 0; min-height: 124px; padding: 19px 20px; display: grid; grid-template-columns: 38px minmax(0,1fr); align-items: start; gap: 13px; border: 1px solid var(--border); background: radial-gradient(ellipse at 100% 0, rgba(122,37,42,.1), transparent 52%), var(--surface); }
+.approach-card-index { position: absolute; top: 9px; right: 11px; color: rgba(207,166,132,.62); font-family: var(--mono); font-size: 8px; }
+.approach-icon { width: 30px; height: 30px; margin-top: 1px; fill: none; stroke: #d6a578; stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round; }
+.about-approach-card h3 { margin: 2px 0 7px; color: var(--text); font-family: var(--mono); font-size: 10px; font-weight: 500; letter-spacing: 1px; }
+.about-approach-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.55; }
+
+@media (max-width: 900px) {
+  .about-layout { grid-template-columns: minmax(220px,.74fr) minmax(0,1.26fr); gap: 34px; }
+  .about-portrait-frame { width: min(100%,330px); }
+  .about-approach-card { padding: 16px 14px; grid-template-columns: 30px minmax(0,1fr); gap: 10px; }
+  .approach-icon { width: 25px; height: 25px; }
+}
+
+@media (max-width: 700px) {
+  .about-section { padding: 54px 0 62px; }
+  .about-heading-row { align-items: start; flex-direction: column; gap: 13px; }
+  .about-heading h2 { font-size: clamp(38px,11vw,58px); }
+  .about-subtitle { max-width: 520px; }
+  .about-layout { grid-template-columns: minmax(0,1fr); gap: 32px; }
+  .about-portrait-frame { width: min(82%,340px); }
+  .about-story { gap: 32px; }
+  .about-approach-grid { grid-template-columns: minmax(0,1fr); gap: 10px; }
+  .about-approach-card { min-height: 92px; padding: 16px 18px; grid-template-columns: 32px minmax(0,1fr); }
+  .approach-icon { width: 27px; height: 27px; }
+}
+
+@media (max-width: 380px) {
+  .about-portrait-frame { width: 90%; }
+  .about-portrait-caption { padding: 0 12px; font-size: 7px; }
+  .about-lead { font-size: 18px; }
+  .journey-step { padding-left: 40px; }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .about-portrait-frame:hover .about-portrait-image img { transform: none; }
+  .journey-step:hover { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-portrait-image img, .journey-step, .journey-marker { transition: none; }
+  .about-portrait-frame:hover .about-portrait-image img { transform: none; }
+  .journey-step:hover { transform: none; }
+}

@@ -7,6 +7,8 @@ export const orbitalNodes = [
     icon: "code",
     description: "Building practical applications and reliable software systems.",
     technologies: ["Python", "React", "Flask", "ASP.NET Core"],
+    projects: ["Sales Management System", "Smart File Organizer"],
+    focusAreas: ["Full-stack development", "Practical software systems", "Application integration"],
   },
   {
     id: "data",
@@ -15,6 +17,8 @@ export const orbitalNodes = [
     icon: "database",
     description: "Working with databases, structured information and data-driven applications.",
     technologies: ["PostgreSQL", "SQLite", "SQL", "Entity Framework"],
+    projects: ["Sales Management System", "Bank Fraud Analytics (demo data)"],
+    focusAreas: ["Relational data modelling", "Data-driven applications", "Data analysis"],
   },
   {
     id: "ai",
@@ -23,6 +27,8 @@ export const orbitalNodes = [
     icon: "brain",
     description: "Exploring machine learning and building AI-assisted applications.",
     technologies: ["Machine Learning", "Python", "Gemini API"],
+    projects: ["Sales Management System AI assistant", "AI Agent prototype"],
+    focusAreas: ["Machine learning fundamentals", "Generative AI integration", "AI engineering"],
   },
   {
     id: "automation",
@@ -31,6 +37,8 @@ export const orbitalNodes = [
     icon: "workflow",
     description: "Creating tools and workflows that reduce repetitive work.",
     technologies: ["Python", "Power Apps", "Power Automate"],
+    projects: ["Sales Management System (Power Platform)", "Smart File Organizer"],
+    focusAreas: ["Business application workflows", "Power Platform automation", "Task automation"],
   },
   {
     id: "projects",
@@ -39,5 +47,7 @@ export const orbitalNodes = [
     icon: "layers",
     description: "A collection of practical engineering projects and implementations.",
     technologies: ["Smart File Organizer", "Sales Management", "Football Showcase"],
+    projects: ["Smart File Organizer", "Sales Management System", "Football Player Showcase Platform"],
+    focusAreas: ["Full-stack applications", "Data and analytics", "Automation and AI"],
   },
 ]
