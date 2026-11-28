@@ -1,0 +1,32 @@
+.network-background {
+  --network-base: #101012;
+  --network-glow: rgba(194, 154, 103, 0.055);
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  background-color: var(--network-base);
+  background-image: radial-gradient(ellipse at 78% 22%, var(--network-glow), transparent 45%);
+  pointer-events: none;
+  transition: background-color 750ms ease, background-image 750ms ease;
+}
+
+.network-background[data-theme="light"] {
+  --network-base: #f7f9fc;
+  --network-glow: rgba(184, 147, 96, 0.085);
+}
+
+.network-background canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 1;
+  transition: opacity 650ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .network-background,
+  .network-background canvas {
+    transition: none;
+  }
+}

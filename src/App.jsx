@@ -1,4 +1,4 @@
-import EngineeringCore from "./components/EngineeringCore/EngineeringCore"
+import TechnicalFocus from "./components/TechnicalFocus/TechnicalFocus"
 import Projects from "./components/Projects/Projects"
 import About from "./components/About/About"
 import TechnicalArsenal from "./components/TechnicalArsenal/TechnicalArsenal"
@@ -6,6 +6,8 @@ import Experience from "./components/Experience/Experience"
 import Contact from "./components/Contact/Contact"
 import Resume from "./components/Resume/Resume"
 import GlobalCursor from "./components/GlobalCursor/GlobalCursor"
+import NetworkBackground from "./components/NetworkBackground/NetworkBackground"
+import heroStats from "./data/heroStats"
 import { useState } from "react"
 import { motion, useReducedMotion, useScroll, useSpring } from "motion/react"
 import './App.css'
@@ -20,16 +22,44 @@ const staggeredHero = {
   visible: { transition: { delayChildren: 0.16, staggerChildren: 0.12 } },
 }
 
+const statVariants = {
+  hidden: { opacity: 0, y: 8 },
+  visible: (index) => ({
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.38, delay: index * 0.08, ease: "easeOut" },
+  }),
+}
+
+function HeroIcon({ name }) {
+  const paths = {
+    arrow: <><path d="M7 17 17 7" /><path d="M8 7h9v9" /></>,
+    down: <><path d="M12 4v16" /><path d="m5 13 7 7 7-7" /></>,
+    mail: <><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m4 7 8 6 8-6" /></>,
+    github: <path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.14.68-3.8-1.33-3.8-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 .1.96 2.27 3.46 1.6.1-.73.4-1.23.72-1.52-2.5-.29-5.14-1.25-5.14-5.55 0-1.23.44-2.23 1.16-3.02-.12-.29-.5-1.44.1-2.99 0 0 .95-.3 3.1 1.15a10.8 10.8 0 0 1 5.64 0c2.15-1.45 3.1-1.15 3.1-1.15.61 1.55.23 2.7.12 2.99.72.79 1.15 1.79 1.15 3.02 0 4.31-2.64 5.26-5.16 5.54.41.36.77 1.03.77 2.08v3.06c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 .75Z" />,
+    linkedin: <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.44-2.13 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.26 2.37 4.26 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.78C.8 0 0 .77 0 1.72v20.56C0 23.23.8 24 1.78 24h20.44c.99 0 1.78-.77 1.78-1.72V1.72C24 .77 23.21 0 22.22 0Z" />,
+    layers: <><path d="m12 3 9 5-9 5-9-5 9-5Z" /><path d="m3 12 9 5 9-5M3 16l9 5 9-5" /></>,
+    workflow: <><rect x="3" y="3" width="6" height="6" rx="1" /><rect x="15" y="15" width="6" height="6" rx="1" /><path d="M9 6h3a3 3 0 0 1 3 3v3a3 3 0 0 0 3 3h0M6 9v6a3 3 0 0 0 3 3h6" /></>,
+    briefcase: <><rect x="3" y="7" width="18" height="14" rx="2" /><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18m-11 0v2h4v-2" /></>,
+  }
+
+  const brandIcon = name === "github" || name === "linkedin"
+  return <svg className={`hero-icon${brandIcon ? " hero-icon-brand" : ""}`} viewBox="0 0 24 24" aria-hidden="true">{paths[name]}</svg>
+}
+
 function App() {
   const reduceMotion = useReducedMotion()
   const isResumePage = window.location.pathname.replace(/\/+$/, "") === "/resume"
   const [theme, setTheme] = useState("dark")
+  const [portraitSrc, setPortraitSrc] = useState("/images/portrait-cutout.png")
+  const [portraitUnavailable, setPortraitUnavailable] = useState(false)
   const { scrollYProgress } = useScroll()
   const smoothScrollProgress = useSpring(scrollYProgress, { stiffness: 110, damping: 28, mass: 0.35 })
-  if (isResumePage) return <><GlobalCursor /><Resume /></>
+  if (isResumePage) return <><NetworkBackground /><GlobalCursor /><Resume /></>
 
   return (
     <main id="top" data-theme={theme}>
+      <NetworkBackground theme={theme} />
       <GlobalCursor />
       <motion.div className="scroll-progress" aria-hidden="true" style={{ scaleX: reduceMotion ? scrollYProgress : smoothScrollProgress }} />
       <motion.nav
@@ -55,7 +85,7 @@ function App() {
 
         <div className="nav-tools">
           <a className="nav-resume" href="/resume">
-            Resume <span aria-hidden="true">&#8599;</span>
+            Resume <HeroIcon name="arrow" />
           </a>
           <button
             className="theme-toggle"
@@ -79,10 +109,10 @@ function App() {
         <svg className="hero-light-traces" viewBox="0 0 1440 800" preserveAspectRatio="none" aria-hidden="true">
           <defs>
             <linearGradient id="hero-ambient-gradient" x1="0" y1="1" x2="1" y2="0">
-              <stop offset="0" stopColor="#9c303a" stopOpacity="0.036" />
-              <stop offset="0.48" stopColor="#c14b51" stopOpacity="0.171" />
-              <stop offset="0.78" stopColor="#d8bd9e" stopOpacity="0.36" />
-              <stop offset="1" stopColor="#d8bd9e" stopOpacity="0.52" />
+              <stop offset="0" stopColor="var(--trace-accent)" stopOpacity="0.04" />
+              <stop offset="0.48" stopColor="var(--trace-accent)" stopOpacity="0.12" />
+              <stop offset="0.78" stopColor="var(--trace-warm)" stopOpacity="0.2" />
+              <stop offset="1" stopColor="var(--trace-warm)" stopOpacity="0.3" />
             </linearGradient>
           </defs>
           <g className="ambient-light-traces">
@@ -121,18 +151,18 @@ function App() {
 
               <motion.div className="hero-actions" variants={enterUp}>
                 <a href="#projects" className="primary-button">
-                  EXPLORE MY WORK <span aria-hidden="true">&#8599;</span>
+                  EXPLORE MY WORK <HeroIcon name="arrow" />
                 </a>
                 <a href="#contact" className="text-button">
-                  LET&apos;S CONNECT <span aria-hidden="true">&#8599;</span>
+                  LET&apos;S CONNECT <HeroIcon name="mail" />
                 </a>
               </motion.div>
 
-              <div className="hero-social-links" aria-label="Social profiles and resume">
-                <a href="mailto:dhruvmishra.19611@gmail.com?subject=Request%20for%20resume">Resume available on request</a>
-                <a href="https://github.com/Dhruv-mishra115" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile, opens in a new tab">GitHub</a>
-                <a href="https://www.linkedin.com/in/dhruvmishradhruv-mishra117/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile, opens in a new tab">LinkedIn</a>
-              </div>
+              <nav className="hero-social-links" aria-label="Social links and resume">
+                <a href="mailto:dhruvmishra.19611@gmail.com?subject=Request%20for%20resume"><HeroIcon name="mail" /><span>Resume available on request</span></a>
+                <a href="https://github.com/Dhruv-mishra115" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile, opens in a new tab"><HeroIcon name="github" /></a>
+                <a href="https://www.linkedin.com/in/dhruvmishradhruv-mishra117/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile, opens in a new tab"><HeroIcon name="linkedin" /></a>
+              </nav>
             </motion.div>
           </motion.div>
 
@@ -142,49 +172,55 @@ function App() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: reduceMotion ? 0 : 0.9, delay: reduceMotion ? 0 : 0.42, ease: [0.22, 1, 0.36, 1] }}
           >
-            <svg className="portrait-accents" viewBox="0 0 520 520" aria-hidden="true">
-              <defs>
-                <linearGradient id="portrait-bezel-light" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stopColor="#d8bd9e" stopOpacity="0.35" />
-                  <stop offset="0.44" stopColor="#d8bd9e" stopOpacity="0.96" />
-                  <stop offset="0.78" stopColor="#d74747" stopOpacity="0.88" />
-                  <stop offset="1" stopColor="#d8bd9e" stopOpacity="0.32" />
-                </linearGradient>
-              </defs>
-              <g className="portrait-bezel-inner">
-                <rect className="portrait-outline-champagne" x="48" y="101" width="424" height="318" rx="32" />
-                <rect className="portrait-outline-point portrait-point-inner" x="48" y="101" width="424" height="318" rx="32" />
-              </g>
-              <g className="portrait-bezel-mid">
-                <rect className="portrait-outline-gold-secondary" x="40" y="55" width="440" height="410" rx="40" />
-              </g>
-              <g className="portrait-bezel-outer">
-                <rect className="portrait-outline-crimson" x="30" y="42" width="460" height="436" rx="44" />
-                <rect className="portrait-outline-trail" x="30" y="42" width="460" height="436" rx="44" />
-                <rect className="portrait-outline-point portrait-point-outer" x="30" y="42" width="460" height="436" rx="44" />
-              </g>
-            </svg>
-
-            <div className="portrait-frame">
-              <img src="/images/hero-portrait.png" alt="Portrait of Dhruv Mishra" fetchPriority="high" loading="eager" decoding="async" />
-            </div>
+            {!portraitUnavailable && <img
+              className="portrait-image"
+              src={portraitSrc}
+              alt="Portrait of Dhruv Mishra"
+              width="1254"
+              height="1254"
+              fetchPriority="high"
+              loading="eager"
+              decoding="async"
+              onError={() => {
+                if (portraitSrc !== "/images/hero-portrait.png") setPortraitSrc("/images/hero-portrait.png")
+                else setPortraitUnavailable(true)
+              }}
+            />}
           </motion.div>
         </div>
+
+        <motion.div
+          className="hero-stats"
+          role="list"
+          aria-label="Portfolio statistics"
+          initial={reduceMotion ? false : "hidden"}
+          whileInView={reduceMotion ? undefined : "visible"}
+          viewport={{ once: true, amount: 0.45 }}
+        >
+          {heroStats.map((stat, index) => (
+            <motion.div
+              className="hero-stat"
+              key={stat.id}
+              role="listitem"
+              custom={index}
+              variants={statVariants}
+            >
+              <HeroIcon name={stat.icon} />
+              <div className="hero-stat-copy">
+                <div className="hero-stat-primary"><strong>{stat.value}</strong><span>{stat.label}</span></div>
+                <span className="hero-stat-detail">{stat.detail}</span>
+              </div>
+            </motion.div>
+          ))}
+        </motion.div>
 
         <div className="hero-footer">
           <span>BASED IN INDIA</span>
           <span>SOFTWARE / DATA / AI</span>
-          <a href="#engineering-core">SCROLL TO EXPLORE <span aria-hidden="true">&#8595;</span></a>
+          <a href="#technical-focus">SCROLL TO EXPLORE <HeroIcon name="down" /></a>
         </div>
       </section>
-      <section className="core-section" id="engineering-core" aria-labelledby="core-section-title">
-        <div className="core-section-heading">
-          <p className="eyebrow">HOW I BUILD <span>/</span> SYSTEMS</p>
-          <h2 id="core-section-title">ENGINEERING <span className="outline-text">CORE</span><span className="red-dot">.</span></h2>
-          <p className="core-intro">Explore the disciplines and projects that shape my work.</p>
-        </div>
-        <EngineeringCore />
-      </section>
+      <TechnicalFocus />
       <Projects />
       <About />
       <TechnicalArsenal />

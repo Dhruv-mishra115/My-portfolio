@@ -11,11 +11,17 @@
   -moz-osx-font-smoothing: grayscale;
 
   --bg: #101012;
-  --surface: #18181c;
+  --surface: rgba(24, 24, 28, 0.84);
   --text: #ece9e9;
   --muted: #929096;
   --accent: #d74747;
   --border: rgba(255, 255, 255, 0.12);
+  --glass-blur: 9px;
+  --glass-border: rgba(226, 195, 157, 0.14);
+  --glass-highlight: rgba(255, 255, 255, 0.035);
+  --content-glass: rgba(20, 20, 23, 0.18);
+  --content-glass-border: rgba(226, 195, 157, 0.13);
+  --content-glass-blur: 2px;
   --mono: 'DM Mono', monospace;
 }
 
@@ -55,6 +61,8 @@ a {
 }
 
 #root {
+  position: relative;
+  isolation: isolate;
   width: 100%;
   min-height: 100vh;
 }

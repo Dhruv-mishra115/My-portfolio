@@ -60,7 +60,7 @@ function Contact() {
           <nav className="footer-navigation" aria-label="Footer navigation">
             <ul>
               <li><a href="#top">Home</a></li>
-              <li><a href="#engineering-core">Engineering Core</a></li>
+              <li><a href="#technical-focus">Technical Focus</a></li>
               <li><a href="#projects">Projects</a></li>
               <li><a href="#about">About</a></li>
               <li><a href="#technical-arsenal">Technical Arsenal</a></li>
