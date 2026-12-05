@@ -1,4 +1,8 @@
 #top {
+  --section-heading-size: clamp(34px, 3.65vw, 52px);
+  --portfolio-heading-gradient: linear-gradient(90deg, #f0ecea 0%, #b66e70 100%);
+  --portfolio-heading-outline: rgba(240, 236, 234, 0.62);
+  --portfolio-heading-accent: #b66e70;
   position: relative;
   isolation: isolate;
   width: 100%;
@@ -31,6 +35,9 @@
 }
 
 #top[data-theme="light"] {
+  --portfolio-heading-gradient: linear-gradient(90deg, #172b4d 0%, #41658a 100%);
+  --portfolio-heading-outline: rgba(65, 101, 138, 0.62);
+  --portfolio-heading-accent: #41658a;
   --bg: #f7f9fc;
   --surface: rgba(250, 247, 245, 0.88);
   --text: #292426;
@@ -564,7 +571,7 @@
 }
 
 @media (max-width: 700px) {
-  #top { padding: 0 22px; }
+  #top { --section-heading-size: clamp(30px, 8.6vw, 48px); padding: 0 22px; }
   #top::before { inset-inline: 22px; }
   .navbar { min-height: 0; padding: 14px 0 12px; flex-wrap: wrap; row-gap: 13px; column-gap: 12px; }
   .brand { font-size: 26px; }

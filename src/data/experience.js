@@ -17,6 +17,7 @@ export const experienceProjects = [
     id: "sales-power-platform",
     number: "01",
     title: "Sales Management System (Power Platform)",
+    description: "Business applications built with Canvas and model-driven Power Apps, Dataverse, and workflow automation.",
     technologies: [
       "Microsoft Power Apps (Canvas and Model-driven)",
       "Microsoft Dataverse",
@@ -33,12 +34,14 @@ export const experienceProjects = [
       "Connected Power Automate with the Canvas application.",
       "Developed an AI Opportunity Assistant that generates opportunity summaries.",
     ],
-    status: "Application developed, published and submitted.",
+    status: "Published within Power Platform.",
+    note: "AI Builder was integrated into a Power Automate workflow. These were Power Platform applications, not publicly hosted web apps.",
   },
   {
     id: "sales-full-stack",
     number: "02",
     title: "Sales Management System (Full-stack)",
+    description: "Implemented prototype with React interfaces, ASP.NET Core APIs, PostgreSQL data, authentication, and Gemini-assisted functionality.",
     technologies: [
       "React.js",
       "ASP.NET Core Web API",
@@ -50,13 +53,16 @@ export const experienceProjects = [
       "Developed the frontend using React.",
       "Built backend APIs using ASP.NET Core.",
       "Integrated PostgreSQL using Entity Framework Core.",
+      "Implemented authentication.",
       "Implemented an AI assistant using Gemini API.",
     ],
+    status: "Implemented project prototype.",
   },
   {
     id: "bank-fraud-analytics",
     number: "03",
     title: "Bank Fraud Analytics",
+    description: "Power BI dashboards for exploring fraud patterns across transaction and account dimensions.",
     technologies: ["Microsoft Power BI", "Data modelling", "Data visualization"],
     contributions: [
       "Developed interactive fraud analytics dashboards.",
@@ -70,12 +76,14 @@ export const experienceProjects = [
     id: "ai-agent-development",
     number: "04",
     title: "AI Agent Development",
+    description: "Project-data summarization agent developed with Copilot Studio and Dataverse.",
     technologies: ["Microsoft Copilot Studio", "Microsoft Dataverse"],
     contributions: [
       "Built an AI agent prototype.",
       "Worked with agent instructions and business data integration.",
       "Explored agent tools and business workflow integration.",
     ],
-    note: "Prototype only. Azure deployment was unavailable because subscription access was unavailable.",
+    status: "Completed agent development.",
+    note: "No public or Azure deployment is claimed.",
   },
 ]

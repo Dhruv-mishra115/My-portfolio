@@ -1,6 +1,6 @@
 .network-background {
   --network-base: #101012;
-  --network-glow: rgba(194, 154, 103, 0.055);
+  --network-glow: rgba(194, 154, 103, 0.065);
   position: fixed;
   z-index: 0;
   inset: 0;
@@ -13,7 +13,7 @@
 
 .network-background[data-theme="light"] {
   --network-base: #f7f9fc;
-  --network-glow: rgba(184, 147, 96, 0.085);
+  --network-glow: rgba(184, 147, 96, 0.05);
 }
 
 .network-background canvas {

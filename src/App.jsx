@@ -5,6 +5,7 @@ import TechnicalArsenal from "./components/TechnicalArsenal/TechnicalArsenal"
 import Experience from "./components/Experience/Experience"
 import Contact from "./components/Contact/Contact"
 import Resume from "./components/Resume/Resume"
+import BankMarketingCaseStudy from "./components/Projects/BankMarketingCaseStudy"
 import GlobalCursor from "./components/GlobalCursor/GlobalCursor"
 import NetworkBackground from "./components/NetworkBackground/NetworkBackground"
 import heroStats from "./data/heroStats"
@@ -50,12 +51,19 @@ function HeroIcon({ name }) {
 function App() {
   const reduceMotion = useReducedMotion()
   const isResumePage = window.location.pathname.replace(/\/+$/, "") === "/resume"
+  const isBankMarketingCaseStudy = window.location.pathname.replace(/\/+$/, "") === "/projects/bank-marketing-response-prediction"
   const [theme, setTheme] = useState("dark")
   const [portraitSrc, setPortraitSrc] = useState("/images/portrait-cutout.png")
   const [portraitUnavailable, setPortraitUnavailable] = useState(false)
   const { scrollYProgress } = useScroll()
   const smoothScrollProgress = useSpring(scrollYProgress, { stiffness: 110, damping: 28, mass: 0.35 })
-  if (isResumePage) return <><NetworkBackground /><GlobalCursor /><Resume /></>
+  if (isResumePage) return (
+    <main id="top" className="resume-route" data-theme={theme}>
+      <NetworkBackground theme={theme} />
+      <GlobalCursor />
+      <Resume theme={theme} onToggleTheme={() => setTheme((currentTheme) => currentTheme === "dark" ? "light" : "dark")} />
+    </main>
+  )
 
   return (
     <main id="top" data-theme={theme}>
@@ -70,17 +78,17 @@ function App() {
         transition={{ duration: reduceMotion ? 0 : 0.55, ease: "easeOut" }}
       >
         <div className="brand-lockup">
-          <a href="#top" className="brand" aria-label="DM Portfolio home">
+            <a href={isBankMarketingCaseStudy ? "/#top" : "#top"} className="brand" aria-label="DM Portfolio home">
             <span className="brand-initial">D</span><span className="brand-outline">M</span><span className="brand-period">.</span>
           </a>
           <span className="brand-tagline">Curious by design. Building with purpose.</span>
         </div>
 
         <div className="nav-links">
-          <a href="#top">Home</a>
-          <a href="#projects">Work</a>
-          <a href="#experience">Experience</a>
-          <a href="#contact">Contact</a>
+          <a href={isBankMarketingCaseStudy ? "/#top" : "#top"}>Home</a>
+          <a href={isBankMarketingCaseStudy ? "/#projects" : "#projects"}>Work</a>
+          <a href={isBankMarketingCaseStudy ? "/#experience" : "#experience"}>Experience</a>
+          <a href={isBankMarketingCaseStudy ? "/#contact" : "#contact"}>Contact</a>
         </div>
 
         <div className="nav-tools">
@@ -105,6 +113,7 @@ function App() {
         </div>
       </motion.nav>
 
+      {isBankMarketingCaseStudy ? <BankMarketingCaseStudy /> : <>
       <section className="hero">
         <svg className="hero-light-traces" viewBox="0 0 1440 800" preserveAspectRatio="none" aria-hidden="true">
           <defs>
@@ -226,6 +235,7 @@ function App() {
       <TechnicalArsenal />
       <Experience />
       <Contact />
+      </>}
     </main>
   )
 }

@@ -1,5 +1,5 @@
 .arsenal-section {
-  padding: 78px 0 84px;
+  padding: 39px 0 42px;
   border-top: 1px solid var(--border);
 }
 
@@ -15,9 +15,29 @@
 .arsenal-heading h2 {
   margin: 0;
   color: var(--text);
-  font-size: clamp(40px, 7vw, 76px);
-  line-height: 0.95;
-  letter-spacing: -0.075em;
+  font-family: 'Inter', sans-serif;
+  font-size: var(--section-heading-size, clamp(34px, 3.65vw, 52px));
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.065em;
+}
+
+.arsenal-title-primary {
+  color: transparent;
+  background: var(--portfolio-heading-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.arsenal-title-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--portfolio-heading-outline);
+}
+
+.arsenal-heading h2 i {
+  color: var(--portfolio-heading-accent);
+  font-style: normal;
 }
 
 .arsenal-intro {
@@ -49,7 +69,7 @@
   line-height: 1.35;
   text-align: left;
   cursor: pointer;
-  transition: color 180ms ease, border-color 180ms ease, background-color 180ms ease;
+  transition: color 180ms ease, border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
 }
 
 .arsenal-filter:hover,
@@ -57,6 +77,14 @@
   border-color: rgba(215, 71, 71, 0.65);
   color: var(--text);
   background: rgba(215, 71, 71, 0.09);
+}
+
+.arsenal-filter:hover {
+  box-shadow: 0 0 12px rgba(215, 71, 71, 0.1);
+}
+
+.arsenal-filter[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 1px rgba(215, 71, 71, 0.12), 0 0 14px rgba(215, 71, 71, 0.08);
 }
 
 .arsenal-filter:focus-visible {
@@ -87,11 +115,22 @@
   background:
     radial-gradient(circle at 100% 0%, rgba(113, 34, 41, 0.08), transparent 48%),
     var(--surface);
-  transition: border-color 180ms ease, background-color 180ms ease;
+  transform: perspective(1000px) rotateX(var(--pointer-tilt-x, 0deg)) rotateY(var(--pointer-tilt-y, 0deg)) translateZ(var(--pointer-depth, 0px)) scale(var(--pointer-scale, 1));
+  transform-style: preserve-3d;
+  transition: transform var(--pointer-transition, 240ms) cubic-bezier(.22, 1, .36, 1), border-color 220ms ease, box-shadow 220ms ease, background-color 220ms ease;
 }
 
-.arsenal-category:hover {
-  border-color: rgba(215, 71, 71, 0.42);
+#top .arsenal-section .arsenal-category::after {
+  border-radius: inherit;
+  background: radial-gradient(circle 110px at var(--pointer-x, 50%) var(--pointer-y, 50%), rgba(215, 71, 71, 0.10), rgba(215, 71, 71, 0.03) 42%, transparent 100%);
+  opacity: var(--pointer-glow-opacity, 0);
+}
+
+#top .arsenal-section .arsenal-category:hover,
+#top .arsenal-section .arsenal-category:focus-within {
+  transform: perspective(1000px) rotateX(var(--pointer-tilt-x, 0deg)) rotateY(var(--pointer-tilt-y, 0deg)) translateZ(var(--pointer-depth, 0px)) translateY(-2px) scale(var(--pointer-scale, 1));
+  border-color: rgba(217, 171, 127, 0.5);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.17), 0 0 14px rgba(163, 48, 52, 0.09);
 }
 
 .arsenal-category-heading {
@@ -147,12 +186,27 @@
   line-height: 1.4;
   overflow-wrap: anywhere;
   transition: color 160ms ease, border-color 160ms ease, background-color 160ms ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
+
+.arsenal-skill-marks { display: inline-flex; align-items: center; gap: 2px; flex: 0 0 auto; }
+.arsenal-skill-mark { width: 12px; height: 12px; flex: 0 0 12px; color: #d4a477; }
+.arsenal-skill-mark-brand { color: currentColor; }
+.arsenal-mark-github { color: #f0efed; }
+#top[data-theme="light"] .arsenal-mark-github { color: #24292f; }
+#top[data-theme="light"] .arsenal-skill-mark:not(.arsenal-skill-mark-brand) { color: #8f6843; }
+.arsenal-skill > span:last-child { min-width: 0; overflow-wrap: anywhere; }
 
 .arsenal-skill:hover {
   border-color: rgba(215, 71, 71, 0.48);
   color: var(--text);
   background: rgba(215, 71, 71, 0.06);
+}
+
+#top[data-theme="light"] .arsenal-section .arsenal-category::after {
+  background: radial-gradient(circle 110px at var(--pointer-x, 50%) var(--pointer-y, 50%), rgba(173, 48, 58, 0.08), rgba(173, 48, 58, 0.025) 42%, transparent 100%);
 }
 
 @media (max-width: 950px) {
@@ -163,11 +217,10 @@
 
 @media (max-width: 650px) {
   .arsenal-section {
-    padding: 52px 0 50px;
+    padding: 26px 0 25px;
   }
 
   .arsenal-heading h2 {
-    font-size: clamp(38px, 11vw, 58px);
   }
 
   .arsenal-filters {
@@ -189,5 +242,10 @@
   .arsenal-category,
   .arsenal-skill {
     transition: none;
+  }
+
+  #top .arsenal-section .arsenal-category:hover,
+  #top .arsenal-section .arsenal-category:focus-within {
+    transform: none;
   }
 }

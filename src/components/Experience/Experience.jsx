@@ -1,10 +1,33 @@
 import { useEffect, useRef, useState } from "react"
+import { motion, useReducedMotion } from "motion/react"
+import { TechnologyMark } from "../Projects/ProjectCard"
 import { experienceProjects, internship } from "../../data/experience"
+import { resetPointerTilt, subtlePointerTilt, updatePointerTilt } from "../../utils/pointerTilt"
 import "./Experience.css"
+
+const technologyMarkNames = {
+  "Microsoft Power Apps (Canvas and Model-driven)": "Power Apps",
+  "Microsoft Dataverse": "Dataverse",
+  "Business Process Flows (BPF)": "Business Process Flows",
+  "React.js": "React",
+  "Google Gemini API": "Gemini",
+  "Microsoft Power BI": "Power BI",
+  "Microsoft Copilot Studio": "Copilot Studio",
+}
 
 function Experience() {
   const [expandedProjectId, setExpandedProjectId] = useState(null)
   const projectButtonRefs = useRef({})
+  const reduceMotion = useReducedMotion()
+
+  function handleProjectPointerMove(event) {
+    const card = event.currentTarget
+    if (reduceMotion || event.pointerType !== "mouse") {
+      resetPointerTilt(card, 300)
+      return
+    }
+    updatePointerTilt(card, event.clientX, event.clientY, subtlePointerTilt)
+  }
 
   useEffect(() => {
     if (!expandedProjectId) return undefined
@@ -32,13 +55,20 @@ function Experience() {
         </p>
       </div>
 
-      <div className="internship-timeline">
+      <div className="experience-layout">
+      <div className="experience-internship-column">
+      <motion.div
+        className="internship-timeline"
+        initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+        whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
+      >
         <div className="timeline-marker" aria-hidden="true" />
         <div className="internship-content">
           <div className="internship-topline">
             <span className="internship-arrangement">{internship.arrangement}</span>
-            <p className="internship-period">
-              <time dateTime="2026-09">{internship.startDate}</time> – Present
+            <p className="internship-period"><span>STARTED </span><time dateTime="2026-09">{internship.startDate}</time>
             </p>
           </div>
           <h3>{internship.position}</h3>
@@ -51,21 +81,36 @@ function Experience() {
             </ul>
           </div>
         </div>
+      </motion.div>
       </div>
 
+      <div className="experience-projects-column">
       <div className="experience-projects-heading">
         <h3>PROJECT HIGHLIGHTS</h3>
         <span>04 PROJECTS</span>
       </div>
 
+      <div className="experience-project-viewport" role="region" aria-label="Project highlights, scrollable list" tabIndex={0}>
       <div className="experience-project-grid">
-        {experienceProjects.map((project) => {
+        {experienceProjects.map((project, index) => {
           const expanded = expandedProjectId === project.id
           const detailsId = `experience-details-${project.id}`
           const titleId = `${detailsId}-title`
 
           return (
-            <article className={`experience-project${expanded ? " is-expanded" : ""}`} key={project.id}>
+            <motion.div
+              className="experience-project-reveal"
+              key={project.id}
+              initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+              whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.18 }}
+              transition={{ duration: 0.42, delay: reduceMotion ? 0 : index * 0.06, ease: [0.22, 1, 0.36, 1] }}
+            >
+            <article
+              className={`experience-project${expanded ? " is-expanded" : ""}`}
+              onPointerMove={handleProjectPointerMove}
+              onPointerLeave={(event) => resetPointerTilt(event.currentTarget, 300)}
+            >
               <div className="experience-project-topline">
                 <span>PROJECT / {project.number}</span>
                 <span className="experience-project-marker" aria-hidden="true" />
@@ -75,10 +120,11 @@ function Experience() {
 
               <ul className="experience-technologies" aria-label={`${project.title} technologies`}>
                 {project.technologies.map((technology) => (
-                  <li key={technology}>{technology}</li>
+                  <li key={technology}><TechnologyMark name={technologyMarkNames[technology] ?? technology} /><span>{technology}</span></li>
                 ))}
               </ul>
 
+              <p className="experience-project-description">{project.description}</p>
               {project.note && <p className="experience-note">{project.note}</p>}
 
               <div className="experience-project-actions">
@@ -113,8 +159,12 @@ function Experience() {
                 </ul>
               </div>
             </article>
+            </motion.div>
           )
         })}
+      </div>
+      </div>
+      </div>
       </div>
     </section>
   )

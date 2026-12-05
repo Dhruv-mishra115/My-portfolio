@@ -22,9 +22,10 @@ const journey = [
 const developmentAreas = ["Python", "Flask", "React", ".NET", "SQL", "Microsoft Power Platform"]
 
 const approaches = [
-  { id: "build", label: "BUILD", description: "Turn ideas into practical solutions.", icon: "build" },
-  { id: "understand", label: "UNDERSTAND", description: "Go deeper into concepts and understand how systems work.", icon: "understand" },
-  { id: "improve", label: "IMPROVE", description: "Keep learning, testing and iterating.", icon: "improve" },
+  { id: "understand", label: "UNDERSTAND", description: "Understand the problem, requirements and underlying system before choosing a solution.", icon: "understand" },
+  { id: "build", label: "BUILD", description: "Turn ideas into practical solutions through structured development.", icon: "build" },
+  { id: "validate", label: "VALIDATE", description: "Test assumptions, evaluate results and identify what needs improvement.", icon: "validate" },
+  { id: "improve", label: "IMPROVE", description: "Learn from feedback, refine implementations and iterate.", icon: "improve" },
 ]
 
 const stagger = {
@@ -47,6 +48,7 @@ function ApproachIcon({ name }) {
     <svg className="approach-icon" viewBox="0 0 32 32" aria-hidden="true">
       {name === "build" && <><path d="M19.4 4.5a7 7 0 0 0-8.9 8.9L4.8 19a3.2 3.2 0 0 0 4.5 4.5l5.6-5.7a7 7 0 0 0 8.9-8.9l-4.2 4.2-4.8-4.8 4.6-3.8Z" /><path d="m7.2 21.1 2.1-2.1" /></>}
       {name === "understand" && <><path d="M3.2 16s4.4-7.2 12.8-7.2S28.8 16 28.8 16 24.4 23.2 16 23.2 3.2 16 3.2 16Z" /><circle cx="16" cy="16" r="3.6" /><path d="M16 4v2M5.8 6.2l1.4 1.4M26.2 6.2l-1.4 1.4" /></>}
+      {name === "validate" && <><path d="m8 16 5 5L25 9" /><path d="M21 19v5H5V5h12" /><path d="M5 10h7M5 14h4" /></>}
       {name === "improve" && <><path d="M25.5 12a9.8 9.8 0 0 0-17-5L5 10.5M5 5.5v5h5" /><path d="M6.5 20a9.8 9.8 0 0 0 17 5l3.5-3.5M27 26.5v-5h-5" /><path d="M16 10v6l4 2" /></>}
     </svg>
   )
@@ -54,6 +56,37 @@ function ApproachIcon({ name }) {
 
 function About() {
   const reduceMotion = useReducedMotion()
+
+  function resetApproachPointer(card) {
+    if (!card) return
+    card.dataset.pointerActive = "false"
+    card.style.setProperty("--pointer-tilt-x", "0deg")
+    card.style.setProperty("--pointer-tilt-y", "0deg")
+    card.style.setProperty("--pointer-depth", "0px")
+    card.style.setProperty("--pointer-scale", "1")
+    card.style.setProperty("--pointer-glow-opacity", "0")
+    card.style.setProperty("--pointer-transition", "260ms")
+  }
+
+  function handleApproachPointerMove(event) {
+    const card = event.currentTarget
+    if (reduceMotion || event.pointerType !== "mouse") {
+      resetApproachPointer(card)
+      return
+    }
+    const bounds = card.getBoundingClientRect()
+    const x = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width))
+    const y = Math.max(0, Math.min(1, (event.clientY - bounds.top) / bounds.height))
+    card.dataset.pointerActive = "true"
+    card.style.setProperty("--pointer-x", `${(x * 100).toFixed(1)}%`)
+    card.style.setProperty("--pointer-y", `${(y * 100).toFixed(1)}%`)
+    card.style.setProperty("--pointer-tilt-x", `${((0.5 - y) * 8).toFixed(2)}deg`)
+    card.style.setProperty("--pointer-tilt-y", `${((x - 0.5) * 8).toFixed(2)}deg`)
+    card.style.setProperty("--pointer-depth", "4px")
+    card.style.setProperty("--pointer-scale", "1.006")
+    card.style.setProperty("--pointer-glow-opacity", "1")
+    card.style.setProperty("--pointer-transition", "80ms")
+  }
 
   return (
     <motion.section
@@ -68,46 +101,20 @@ function About() {
       <motion.header className="about-heading" variants={enter}>
         <p className="eyebrow">BACKGROUND <span>/</span> ENGINEERING JOURNEY</p>
         <div className="about-heading-row">
-          <h2 id="about-title">ABOUT <span className="outline-text">ME</span><span className="red-dot">.</span></h2>
+          <h2 id="about-title"><span className="about-title-primary">ABOUT</span> <span className="outline-text">ME</span><span className="red-dot">.</span></h2>
           <p className="about-subtitle">A practical foundation in software, with curiosity for data and intelligent systems.</p>
         </div>
       </motion.header>
 
       <div className="about-layout">
         <motion.figure className="about-portrait-frame" variants={portraitReveal}>
-          <div className="about-portrait-image">
-            <img
-              src="/images/about/about-portrait-art.png"
-              alt="Illustration of Dhruv Mishra seated at a chessboard under crimson lighting"
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
-          <svg className="about-frame-details" viewBox="0 0 500 625" preserveAspectRatio="none" aria-hidden="true">
-            <defs>
-              <linearGradient id="about-frame-metal" x1="0" y1="0" x2="1" y2="1">
-                <stop stopColor="#e9c58f" />
-                <stop offset=".46" stopColor="#8e534a" />
-                <stop offset=".82" stopColor="#cb4b45" />
-                <stop offset="1" stopColor="#d9ae78" />
-              </linearGradient>
-              <filter id="about-frame-glow" x="-20%" y="-20%" width="140%" height="140%">
-                <feGaussianBlur stdDeviation="2.2" result="glow" />
-                <feMerge><feMergeNode in="glow" /><feMergeNode in="SourceGraphic" /></feMerge>
-              </filter>
-            </defs>
-            <path className="about-frame-outer-line" d="M40 3H460L497 40V585L458 622H42L3 583V41Z" />
-            <path className="about-frame-inner-line" d="M51 12H451L488 49V576L450 612H50L12 574V51Z" />
-            <path className="about-frame-accent-line" d="M58 6H176M325 6H443L493 56M6 118V204M6 428V568L58 618H116M383 618H449L493 577V510" />
-            <path className="about-frame-joints" d="M198 7H247L256 13H302M201 617H247L256 611H294M486 224V278M13 295V348" />
-            <circle className="about-frame-light" cx="48" cy="13" r="2.4" />
-            <circle className="about-frame-light about-frame-light-red" cx="489" cy="50" r="2.2" />
-            <circle className="about-frame-light" cx="54" cy="611" r="2" />
-          </svg>
-          <figcaption className="about-portrait-caption">
-            <span>PROFILE / 01</span>
-            <span>AI &amp; DATA SCIENCE</span>
-          </figcaption>
+          <img
+            className="about-portrait-image"
+            src="/images/about/about-portrait-professional.png"
+            alt="Professional portrait of Dhruv Mishra"
+            loading="lazy"
+            decoding="async"
+          />
         </motion.figure>
 
         <div className="about-story">
@@ -148,20 +155,28 @@ function About() {
       <motion.div className="about-approach" variants={enter}>
         <div className="about-approach-heading">
           <p className="eyebrow">HOW I APPROACH <span>/</span> ENGINEERING</p>
-          <span className="approach-index">THREE PRINCIPLES</span>
+          <span className="approach-index">FOUR PRINCIPLES</span>
         </div>
-        <motion.div className="about-approach-grid" variants={stagger}>
+        <div className="about-approach-grid">
           {approaches.map((item, index) => (
-            <motion.article className="about-approach-card" key={item.id} variants={enter} custom={index}>
+            <article
+              className="about-approach-card"
+              key={item.id}
+              aria-labelledby={`approach-title-${item.id}`}
+              tabIndex={0}
+              data-principle={item.id}
+              onPointerMove={handleApproachPointerMove}
+              onPointerLeave={(event) => resetApproachPointer(event.currentTarget)}
+            >
               <span className="approach-card-index">0{index + 1}</span>
               <ApproachIcon name={item.icon} />
               <div>
-                <h3>{item.label}</h3>
+                <h3 id={`approach-title-${item.id}`}>{item.label}</h3>
                 <p>{item.description}</p>
               </div>
-            </motion.article>
+            </article>
           ))}
-        </motion.div>
+        </div>
       </motion.div>
     </motion.section>
   )
