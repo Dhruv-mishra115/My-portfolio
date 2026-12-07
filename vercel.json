@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/resume",
+      "destination": "/"
+    },
+    {
       "source": "/projects/:path*",
       "destination": "/"
     }
