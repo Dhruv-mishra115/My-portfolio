@@ -1,4 +1,5 @@
 .projects-section {
+  scroll-margin-top: 92px;
   --project-accent: #b66e70;
   --project-accent-strong: #c87883;
   --project-warm: #dfc3a3;

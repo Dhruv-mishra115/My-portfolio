@@ -1,0 +1,154 @@
+.salesflow-case { --salesflow-interaction-gold: #d1b278; }
+.salesflow-case .salesflow-cover { min-height: 305px; }
+.salesflow-architecture { min-width: 0; display: grid; gap: 17px; }
+.salesflow-architecture-row { display: grid; grid-template-columns: minmax(105px, .6fr) 52px minmax(180px, 1.15fr) 68px minmax(230px, 1.45fr); align-items: stretch; }
+.salesflow-node { min-width: 0; min-height: 110px; display: flex; flex-direction: column; justify-content: center; gap: 7px; padding: 15px 17px; border: 1px solid var(--case-line); border-radius: 6px; background: var(--case-panel); }
+.salesflow-node { transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease; }
+.salesflow-node:focus-visible { outline: 2px solid var(--case-accent); outline-offset: 3px; }
+.salesflow-node.is-active { transform: translateY(-2px); border-color: color-mix(in srgb, var(--salesflow-interaction-gold) 54%, var(--case-line)); background: color-mix(in srgb, var(--salesflow-interaction-gold) 7%, var(--case-panel)); }
+.salesflow-node > span { color: var(--case-accent); font: 9px var(--mono); letter-spacing: .1em; }
+.salesflow-node > strong { color: var(--case-ink); font-size: 15px; font-weight: 500; line-height: 1.4; }
+.salesflow-node > small { color: var(--case-muted); font-size: 11px; line-height: 1.5; }
+.salesflow-frontend { border-color: var(--case-accent-line); background: var(--case-accent-soft); }
+.salesflow-api { border-color: var(--case-accent-line); box-shadow: 0 0 20px var(--case-accent-glow); }
+.salesflow-edge { position: relative; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: var(--case-accent); text-align: center; }
+.salesflow-edge svg { position: relative; z-index: 1; width: 20px; height: 20px; transition: filter 180ms ease, transform 180ms ease; }
+.salesflow-edge::before { position: absolute; top: calc(50% - 1px); right: 50%; left: 0; height: 1px; background: var(--case-accent-line); content: ""; }
+.salesflow-edge small { position: relative; z-index: 1; padding: 2px 4px; color: var(--case-muted); font: 8px var(--mono); background: var(--case-panel); }
+.salesflow-edge.is-active { color: var(--salesflow-interaction-gold); }
+.salesflow-edge.is-active::before { height: 2px; background: color-mix(in srgb, var(--salesflow-interaction-gold) 65%, var(--case-accent-line)); }
+.salesflow-edge.is-active > svg { filter: drop-shadow(0 0 4px color-mix(in srgb, var(--salesflow-interaction-gold) 45%, transparent)); }
+.salesflow-edge.is-reverse:not(.vertical) > svg { transform: rotate(180deg); }
+.salesflow-edge.vertical.is-reverse > svg { transform: rotate(180deg); }
+.salesflow-edge-particle { position: absolute; z-index: 2; top: 50%; left: 0; width: 5px; height: 5px; border-radius: 50%; opacity: 0; background: var(--salesflow-interaction-gold); box-shadow: 0 0 7px 2px color-mix(in srgb, var(--salesflow-interaction-gold) 40%, transparent); transform: translate(-50%, -50%); pointer-events: none; }
+.salesflow-edge.is-active .salesflow-edge-particle { opacity: 1; animation: salesflow-edge-travel 1.35s ease-in-out infinite; }
+.salesflow-edge.is-reverse:not(.vertical) .salesflow-edge-particle { animation-direction: reverse; }
+.salesflow-edge.vertical .salesflow-edge-particle { top: 0; left: 50%; }
+.salesflow-edge.vertical.is-active .salesflow-edge-particle { animation-name: salesflow-edge-travel-down; }
+.salesflow-edge.vertical.is-reverse .salesflow-edge-particle { animation-direction: reverse; }
+.salesflow-gemini-edge { min-height: 34px !important; }
+@keyframes salesflow-edge-travel { 0% { left: 7px; opacity: 0; } 16% { opacity: .95; } 84% { opacity: .95; } 100% { left: calc(100% - 7px); opacity: 0; } }
+@keyframes salesflow-edge-travel-down { 0% { top: 3px; opacity: 0; } 16% { opacity: .95; } 84% { opacity: .95; } 100% { top: calc(100% - 3px); opacity: 0; } }
+.salesflow-branches { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-left: 19%; }
+.salesflow-branch { min-width: 0; display: flex; flex-direction: column; align-items: stretch; }
+.salesflow-edge.vertical { min-height: 40px; flex-direction: column; gap: 0; }
+.salesflow-edge.vertical::before { top: 0; right: auto; left: 50%; width: 1px; height: 100%; background: var(--case-accent-line); }
+.salesflow-edge.vertical svg { position: relative; z-index: 1; width: 17px; height: 17px; padding: 2px; background: var(--case-panel); }
+.salesflow-edge.vertical small { position: absolute; top: 50%; left: calc(50% + 12px); width: max-content; transform: translateY(-50%); }
+.salesflow-database { border-color: color-mix(in srgb, var(--case-warm) 48%, var(--case-line)); }
+.salesflow-ai { border-color: color-mix(in srgb, var(--case-accent) 38%, var(--case-line)); }
+.salesflow-feature-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.salesflow-feature-card { min-width: 0; padding: 19px; border: 1px solid var(--case-line); border-radius: 6px; background: var(--case-panel); transition: border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease; }
+.salesflow-feature-card:hover { transform: translateY(-2px); border-color: var(--case-accent-line); box-shadow: 0 8px 20px rgba(0,0,0,.14), 0 0 13px var(--case-accent-glow); }
+.salesflow-feature-card > svg { width: 20px; height: 20px; color: var(--case-accent); stroke-width: 1.7; }
+.salesflow-feature-card h3 { margin: 12px 0 7px; color: var(--case-ink); font-size: 14px; font-weight: 500; line-height: 1.4; }
+.salesflow-feature-card p { margin: 0; color: var(--case-muted); font-size: 11px; line-height: 1.7; }
+.salesflow-gallery-groups { display: grid; gap: 28px; }
+.salesflow-gallery-group { min-width: 0; }
+.salesflow-gallery-group > h3 { margin: 0 0 13px; color: var(--case-ink); font-size: 16px; font-weight: 500; }
+.salesflow-gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 14px; }
+.salesflow-shot { min-width: 0; overflow: hidden; }
+.salesflow-shot-frame { position: relative; aspect-ratio: 1.92 / 1; display: grid; place-items: center; background: color-mix(in srgb, var(--case-panel) 85%, #000); }
+.salesflow-shot-frame img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.salesflow-shot.is-portrait .salesflow-shot-frame { aspect-ratio: 1 / 1; }
+.salesflow-shot.is-portrait .salesflow-shot-frame img { object-fit: contain; }
+.salesflow-shot-frame .salesflow-redaction { position: absolute; display: grid; place-items: center; border: 1px solid var(--case-line); border-radius: 4px; color: var(--case-muted); background: color-mix(in srgb, var(--case-panel) 95%, transparent); backdrop-filter: blur(8px); font: 8px var(--mono); letter-spacing: .06em; text-align: center; pointer-events: none; }
+.redact-auth .salesflow-redaction { top: 45%; left: 17%; width: 66%; height: 30%; }
+.redact-customer-contact .salesflow-redaction { top: 51%; left: 40%; width: 29%; height: 49%; }
+.redact-leads .salesflow-redaction { right: 1%; bottom: 1%; left: 18%; height: 23%; }
+.salesflow-shot figcaption { gap: 6px; }
+.salesflow-shot figcaption strong { min-height: 2.6em; }
+.salesflow-workflow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.salesflow-workflow-step { position: relative; min-width: 0; min-height: 170px; padding: 17px; border: 1px solid var(--case-line); border-radius: 6px; background: var(--case-panel); }
+.salesflow-workflow-step { transition: transform 200ms cubic-bezier(.22, 1, .36, 1), border-color 200ms ease, background-color 200ms ease, box-shadow 200ms ease; }
+.salesflow-workflow-step:focus-visible { outline: 2px solid var(--case-accent); outline-offset: 3px; }
+.salesflow-workflow-step.is-active { z-index: 2; transform: translateY(-4px) scale(1.015); border-color: color-mix(in srgb, var(--salesflow-interaction-gold) 55%, var(--case-line)); background: color-mix(in srgb, var(--salesflow-interaction-gold) 5%, var(--case-panel)); box-shadow: 0 0 13px color-mix(in srgb, var(--salesflow-interaction-gold) 11%, transparent); }
+.salesflow-workflow-index { display: block; margin-bottom: 15px; color: var(--case-accent); font: 10px var(--mono); }
+.salesflow-workflow-step > svg:not(.salesflow-workflow-next) { width: 19px; height: 19px; color: var(--case-accent); }
+.salesflow-workflow-step h3 { margin: 9px 0 6px; color: var(--case-ink); font-size: 13px; font-weight: 500; line-height: 1.4; }
+.salesflow-workflow-step p { margin: 0; color: var(--case-muted); font-size: 10px; line-height: 1.6; }
+.salesflow-workflow-next { position: absolute; top: 48%; right: -15px; z-index: 1; width: 18px; height: 18px; color: var(--case-accent); }
+.salesflow-workflow-connector { position: absolute; z-index: 1; top: calc(48% + 8px); right: -10px; width: 10px; height: 1px; background: var(--case-line); transition: background-color 180ms ease, height 180ms ease; }
+.salesflow-workflow-connector.is-active { height: 2px; background: color-mix(in srgb, var(--salesflow-interaction-gold) 62%, var(--case-accent-line)); }
+.salesflow-workflow-connector i { position: absolute; top: 50%; left: 0; width: 5px; height: 5px; border-radius: 50%; background: var(--salesflow-interaction-gold); box-shadow: 0 0 7px 2px color-mix(in srgb, var(--salesflow-interaction-gold) 45%, transparent); opacity: 0; transform: translate(-50%, -50%); }
+.salesflow-workflow-connector.is-active i { opacity: 1; animation: salesflow-workflow-travel 1.25s ease-in-out infinite; }
+@keyframes salesflow-workflow-travel { 0% { left: 0; opacity: 0; } 15% { opacity: .95; } 85% { opacity: .95; } 100% { left: 100%; opacity: 0; } }
+.salesflow-engineering-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.salesflow-engineering-grid > article { min-width: 0; padding: 20px; border: 1px solid var(--case-line); border-radius: 6px; background: var(--case-panel); }
+.salesflow-engineering-grid > article { transition: transform 200ms cubic-bezier(.22, 1, .36, 1), border-color 200ms ease, background-color 200ms ease; }
+.salesflow-engineering-grid > article:hover, .salesflow-engineering-grid > article:focus-within, .salesflow-engineering-grid > article:focus-visible { transform: translateY(-5px); border-color: var(--case-accent-line); background-color: color-mix(in srgb, var(--case-accent) 3%, var(--case-panel)); }
+.salesflow-engineering-grid > article:focus-visible { outline: 2px solid var(--case-accent); outline-offset: 3px; }
+.salesflow-engineering-grid > article > svg { width: 19px; height: 19px; color: var(--case-accent); }
+.salesflow-engineering-grid h3 { margin: 11px 0 7px; color: var(--case-ink); font-size: 14px; font-weight: 500; }
+.salesflow-engineering-grid p { margin: 0; color: var(--case-muted); font-size: 11px; line-height: 1.75; }
+.salesflow-stack-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.salesflow-stack-card { min-width: 0; padding: 17px; border: 1px solid var(--case-line); border-radius: 6px; background: var(--case-panel); }
+.salesflow-stack-card h3 { margin: 0 0 13px; color: var(--case-ink); font-size: 13px; font-weight: 500; }
+.salesflow-stack-card ul { display: flex; flex-wrap: wrap; gap: 7px; padding: 0; margin: 0; list-style: none; }
+.salesflow-stack-card li { min-height: 28px; display: inline-flex; align-items: center; gap: 6px; padding: 5px 8px; border: 1px solid var(--case-line); border-radius: 4px; color: var(--case-muted); font-size: 10px; background: var(--case-chip); transition: transform 180ms ease, border-color 180ms ease, color 180ms ease, background-color 180ms ease, box-shadow 180ms ease; }
+.salesflow-stack-card li:hover, .salesflow-stack-card li:focus-visible { z-index: 1; transform: scale(1.05); border-color: color-mix(in srgb, var(--salesflow-interaction-gold) 56%, var(--case-line)); color: var(--case-ink); background: color-mix(in srgb, var(--salesflow-interaction-gold) 8%, var(--case-chip)); box-shadow: 0 0 11px color-mix(in srgb, var(--salesflow-interaction-gold) 12%, transparent); outline: none; }
+.salesflow-stack-card li:focus-visible { outline: 2px solid var(--salesflow-interaction-gold); outline-offset: 2px; }
+.salesflow-stack-card .technology-mark { width: 13px; height: 13px; }
+.salesflow-reflection-copy { max-width: none; }
+.salesflow-outcomes-section { grid-template-columns: 1fr; gap: 26px; }
+.salesflow-outcomes-section .case-section-heading { max-width: none; }
+.salesflow-outcomes-grid { min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
+.salesflow-outcome-card { min-width: 0; height: 100%; padding: 22px; border: 1px solid var(--case-line); border-radius: 7px; background: var(--case-panel); }
+.salesflow-outcome-card h3 { margin: 0 0 14px; color: var(--case-ink); font: 400 24px/1.25 'DM Serif Display', Georgia, serif; }
+.salesflow-outcome-card p:last-child { margin: 0; color: var(--case-muted); font-size: 13px; line-height: 1.8; }
+.salesflow-lesson-card p:last-child { color: var(--case-ink); font: italic 17px/1.65 'DM Serif Display', Georgia, serif; }
+.salesflow-lesson-card { quotes: '“' '”'; }
+.salesflow-case .case-technologies li { transition: transform 180ms ease, border-color 180ms ease, color 180ms ease, background-color 180ms ease, box-shadow 180ms ease; }
+.salesflow-case .case-technologies li:hover { transform: translateY(-2px) scale(1.04); border-color: color-mix(in srgb, var(--salesflow-interaction-gold) 55%, var(--case-line)); color: var(--case-ink); background: color-mix(in srgb, var(--salesflow-interaction-gold) 8%, var(--case-chip)); box-shadow: 0 0 10px color-mix(in srgb, var(--salesflow-interaction-gold) 13%, transparent); }
+.salesflow-shot-frame { max-height: 340px; aspect-ratio: 2 / 1; }
+.salesflow-shot.is-portrait .salesflow-shot-frame { max-height: 380px; }
+.salesflow-footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
+
+#top[data-theme="light"] .salesflow-case { --salesflow-interaction-gold: #987545; }
+
+@media (max-width: 1080px) {
+  .salesflow-architecture-row { grid-template-columns: minmax(90px, .6fr) 38px minmax(150px, 1fr) 48px minmax(190px, 1.35fr); }
+  .salesflow-branches { margin-left: 14%; }
+  .salesflow-feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .salesflow-gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .salesflow-workflow-step { padding: 14px; }
+}
+
+@media (max-width: 760px) {
+  .salesflow-architecture-row { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .salesflow-edge:not(.vertical) { min-height: 43px; }
+  .salesflow-edge:not(.vertical)::before { top: 0; right: auto; bottom: 50%; left: 50%; width: 1px; height: auto; }
+  .salesflow-edge:not(.vertical) svg { transform: rotate(90deg); }
+  .salesflow-branches { grid-template-columns: minmax(0, 1fr); gap: 12px; margin: 0; }
+  .salesflow-branch { display: grid; grid-template-columns: 90px minmax(0, 1fr); align-items: stretch; }
+  .salesflow-edge.vertical { min-height: 100%; }
+  .salesflow-edge.vertical::before { top: 0; bottom: 0; left: 50%; height: auto; }
+  .salesflow-edge.vertical small { left: 0; width: 100%; white-space: normal; }
+  .salesflow-feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .salesflow-workflow { grid-template-columns: 1fr; }
+  .salesflow-workflow-step { min-height: 0; padding: 15px; }
+  .salesflow-workflow-index { margin-bottom: 8px; }
+  .salesflow-workflow-next { top: auto; right: 50%; bottom: -15px; transform: rotate(90deg); }
+  .salesflow-workflow-connector { top: auto; right: calc(50% - 1px); bottom: -10px; width: 2px; height: 10px; }
+  .salesflow-workflow-connector.is-active { width: 2px; height: 10px; }
+  .salesflow-workflow-connector.is-active i { animation-name: salesflow-workflow-travel-vertical; }
+  @keyframes salesflow-workflow-travel-vertical { 0% { top: 0; left: 50%; opacity: 0; } 15% { opacity: .95; } 85% { opacity: .95; } 100% { top: 100%; left: 50%; opacity: 0; } }
+  .salesflow-stack-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 560px) {
+  .salesflow-feature-grid,
+  .salesflow-gallery-grid,
+  .salesflow-engineering-grid,
+  .salesflow-stack-grid { grid-template-columns: minmax(0, 1fr); }
+  .salesflow-shot.is-portrait .salesflow-shot-frame { aspect-ratio: 4 / 5; }
+  .salesflow-footer-links { gap: 12px; }
+  .salesflow-outcomes-grid { grid-template-columns: 1fr; }
+  .salesflow-shot-frame, .salesflow-shot.is-portrait .salesflow-shot-frame { max-height: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .salesflow-feature-card, .salesflow-workflow-step, .salesflow-engineering-grid > article, .salesflow-stack-card li, .salesflow-case .case-technologies li, .salesflow-node, .salesflow-edge-particle, .salesflow-workflow-connector, .salesflow-workflow-connector i { transition: none; animation: none !important; }
+  .salesflow-feature-card:hover, .salesflow-workflow-step.is-active, .salesflow-engineering-grid > article:hover, .salesflow-engineering-grid > article:focus-within, .salesflow-stack-card li:hover, .salesflow-case .case-technologies li:hover, .salesflow-node.is-active { transform: none; }
+  .salesflow-workflow-connector.is-active i, .salesflow-edge.is-active .salesflow-edge-particle { opacity: 1; }
+}

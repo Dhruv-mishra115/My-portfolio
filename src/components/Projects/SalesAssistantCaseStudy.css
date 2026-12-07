@@ -1,0 +1,104 @@
+.sales-assistant-case {
+  --sales-assistant-panel: color-mix(in srgb, var(--case-panel) 88%, transparent);
+}
+
+.sales-assistant-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 19px;
+  color: var(--case-muted);
+  font-size: 12px;
+}
+
+.sales-assistant-status > span:first-child,
+.sales-assistant-hero-state > span {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: 50%;
+  background: #a3b879;
+  box-shadow: 0 0 8px rgba(163, 184, 121, .28);
+}
+
+.sales-assistant-status strong { color: var(--case-ink); font-weight: 500; }
+.sales-assistant-status-divider { color: var(--case-accent); }
+
+.sales-assistant-hero-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(23px, 3vw, 36px);
+  border: 1px solid var(--case-line);
+  border-radius: 8px;
+  background: var(--sales-assistant-panel);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, .12);
+}
+
+.sales-assistant-hero-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--case-accent-line);
+  border-radius: 7px;
+  color: var(--case-accent);
+  background: var(--case-accent-soft);
+}
+
+.sales-assistant-hero-icon svg { width: 23px; height: 23px; stroke-width: 1.6; }
+.sales-assistant-hero-label { margin: 22px 0 7px; color: var(--case-accent); font: 10px var(--mono); letter-spacing: .11em; }
+.sales-assistant-hero-card h2 { margin: 0; color: var(--case-ink); font: 500 24px 'Space Grotesk', sans-serif; letter-spacing: -.025em; }
+.sales-assistant-hero-state { display: flex; align-items: center; gap: 9px; margin-top: 18px; color: var(--case-ink); font-size: 12px; }
+.sales-assistant-hero-state.is-unpublished { margin-top: 10px; }
+.sales-assistant-hero-state.is-unpublished > span { background: var(--case-accent); box-shadow: 0 0 8px var(--case-accent-glow); }
+.sales-assistant-hero-note { max-width: 34ch; margin: 20px 0 0; padding-top: 16px; border-top: 1px solid var(--case-line); color: var(--case-muted); font-size: 12px; line-height: 1.7; }
+
+.sales-assistant-prose { max-width: 850px; }
+.sales-assistant-section-intro { max-width: 850px; margin: 0 0 21px; color: var(--case-muted); font-size: 14px; line-height: 1.75; }
+.sales-assistant-config-content { min-width: 0; }
+.sales-assistant-rules-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 24px; }
+.sales-assistant-rules-grid > article { display: grid; grid-template-columns: 20px minmax(0, 1fr); align-content: start; gap: 12px; min-width: 0; padding: 16px; border: 1px solid var(--case-line); border-radius: 6px; background: var(--case-panel); }
+.sales-assistant-rules-grid > article > svg { width: 17px; height: 17px; margin-top: 1px; color: var(--case-accent); stroke-width: 1.7; }
+.sales-assistant-rules-grid h3 { margin: 0 0 6px; color: var(--case-ink); font-size: 13px; font-weight: 500; line-height: 1.45; }
+.sales-assistant-rules-grid p { margin: 0; color: var(--case-muted); font-size: 12px; line-height: 1.65; }
+
+.sales-assistant-screenshot { min-width: 0; margin: 0; overflow: hidden; border: 1px solid var(--case-line); border-radius: 7px; background: var(--case-panel); }
+.sales-assistant-image-frame { display: grid; min-height: 180px; place-items: center; padding: 10px; background: rgba(0, 0, 0, .12); }
+.sales-assistant-image-frame img { display: block; width: 100%; height: auto; max-height: 480px; object-fit: contain; }
+.sales-assistant-screenshot figcaption { display: flex; flex-direction: column; gap: 5px; padding: 12px 15px 14px; }
+.sales-assistant-screenshot figcaption .case-screenshot-number { color: var(--case-accent); font: 9px var(--mono); letter-spacing: .1em; }
+.sales-assistant-screenshot figcaption strong { color: var(--case-ink); font-size: 12px; font-weight: 500; }
+
+.sales-assistant-dataverse-content { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); align-items: start; gap: 21px; }
+.sales-assistant-dataverse-copy > p { margin: 0; color: var(--case-muted); font-size: 14px; line-height: 1.8; }
+.sales-assistant-data-callout { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 12px; margin-top: 20px; padding: 15px; border: 1px solid var(--case-line); border-left-color: var(--case-accent); border-radius: 5px; background: var(--case-panel); }
+.sales-assistant-data-callout > svg { width: 18px; height: 18px; color: var(--case-accent); stroke-width: 1.7; }
+.sales-assistant-data-callout > div { display: grid; gap: 5px; }
+.sales-assistant-data-callout strong { color: var(--case-ink); font-size: 12px; font-weight: 500; }
+.sales-assistant-data-callout span { color: var(--case-muted); font-size: 11px; line-height: 1.6; }
+
+.sales-assistant-learning-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.sales-assistant-learning-grid > article { display: grid; grid-template-columns: 28px 17px minmax(0, 1fr); align-items: start; gap: 9px; min-width: 0; padding: 17px; border: 1px solid var(--case-line); border-radius: 6px; background: var(--case-panel); }
+.sales-assistant-learning-grid > article > span { color: var(--case-accent); font: 10px var(--mono); }
+.sales-assistant-learning-grid > article > svg { width: 15px; height: 15px; color: var(--case-accent); stroke-width: 1.6; }
+.sales-assistant-learning-grid p { grid-column: 1 / -1; margin: 7px 0 0; color: var(--case-ink); font-size: 12px; line-height: 1.65; }
+.sales-assistant-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding-top: 22px; color: var(--case-muted); font-size: 11px; }
+
+@media (max-width: 900px) {
+  .sales-assistant-dataverse-content { grid-template-columns: 1fr; }
+  .sales-assistant-dataverse-content .sales-assistant-screenshot { max-width: 760px; }
+}
+
+@media (max-width: 700px) {
+  .sales-assistant-case .case-hero-grid { grid-template-columns: 1fr; }
+  .sales-assistant-hero-card { max-width: none; }
+  .sales-assistant-rules-grid { grid-template-columns: 1fr; }
+  .sales-assistant-learning-grid { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sales-assistant-case *, .sales-assistant-case *::before, .sales-assistant-case *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

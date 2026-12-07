@@ -12,6 +12,7 @@ const categoryOptions = [
   { id: "web-apps", label: "Web Apps", icon: "code" },
   { id: "tools", label: "Tools", icon: "folder" },
   { id: "power-platform", label: "Power Platform", icon: "workflow" },
+  { id: "data-analytics", label: "Data Analytics", icon: "chart" },
 ]
 
 function ProjectListRow({ project, index, selected, onSelect }) {

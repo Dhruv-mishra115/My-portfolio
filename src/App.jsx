@@ -6,10 +6,18 @@ import Experience from "./components/Experience/Experience"
 import Contact from "./components/Contact/Contact"
 import Resume from "./components/Resume/Resume"
 import BankMarketingCaseStudy from "./components/Projects/BankMarketingCaseStudy"
+import BankFraudAnalyticsCaseStudy from "./components/Projects/BankFraudAnalyticsCaseStudy"
+import JarvisBhaiuCaseStudy from "./components/Projects/JarvisBhaiuCaseStudy"
+import SmartFileOrganizerCaseStudy from "./components/Projects/SmartFileOrganizerCaseStudy"
+import FootballPlayerShowcaseCaseStudy from "./components/Projects/FootballPlayerShowcaseCaseStudy"
+import SalesFlowCaseStudy from "./components/Projects/SalesFlowCaseStudy"
+import CoffeeMachineManagementCaseStudy from "./components/Projects/CoffeeMachineManagementCaseStudy"
+import PowerPlatformSalesManagementCaseStudy from "./components/Projects/PowerPlatformSalesManagementCaseStudy"
+import SalesAssistantCaseStudy from "./components/Projects/SalesAssistantCaseStudy"
 import GlobalCursor from "./components/GlobalCursor/GlobalCursor"
 import NetworkBackground from "./components/NetworkBackground/NetworkBackground"
 import heroStats from "./data/heroStats"
-import { useState } from "react"
+import { useLayoutEffect, useState } from "react"
 import { motion, useReducedMotion, useScroll, useSpring } from "motion/react"
 import './App.css'
 
@@ -52,11 +60,28 @@ function App() {
   const reduceMotion = useReducedMotion()
   const isResumePage = window.location.pathname.replace(/\/+$/, "") === "/resume"
   const isBankMarketingCaseStudy = window.location.pathname.replace(/\/+$/, "") === "/projects/bank-marketing-response-prediction"
+  const isBankFraudAnalyticsCaseStudy = window.location.pathname.replace(/\/+$/, "") === "/projects/bank-fraud-analytics"
+  const isJarvisBhaiuCaseStudy = window.location.pathname.replace(/\/+$/, "") === "/projects/jarvis-bhaiu"
+  const isSmartFileOrganizerCaseStudy = window.location.pathname.replace(/\/+$/, "") === "/projects/smart-file-organizer"
+  const isFootballPlayerShowcaseCaseStudy = window.location.pathname.replace(/\/+$/, "") === "/projects/football-player-showcase"
+  const isSalesFlowCaseStudy = window.location.pathname.replace(/\/+$/, "") === "/projects/sales-management-system"
+  const isCoffeeMachineManagementCaseStudy = window.location.pathname.replace(/\/+$/, "") === "/projects/coffee-machine-management"
+  const isPowerPlatformSalesManagementCaseStudy = window.location.pathname.replace(/\/+$/, "") === "/projects/power-platform-sales-management"
+  const isCopilotStudioSalesAssistantCaseStudy = window.location.pathname.replace(/\/+$/, "") === "/projects/copilot-studio-project-summarizer"
+  const isProjectCaseStudy = isBankMarketingCaseStudy || isBankFraudAnalyticsCaseStudy || isJarvisBhaiuCaseStudy || isSmartFileOrganizerCaseStudy || isFootballPlayerShowcaseCaseStudy || isSalesFlowCaseStudy || isCoffeeMachineManagementCaseStudy || isPowerPlatformSalesManagementCaseStudy || isCopilotStudioSalesAssistantCaseStudy
   const [theme, setTheme] = useState("dark")
   const [portraitSrc, setPortraitSrc] = useState("/images/portrait-cutout.png")
   const [portraitUnavailable, setPortraitUnavailable] = useState(false)
   const { scrollYProgress } = useScroll()
   const smoothScrollProgress = useSpring(scrollYProgress, { stiffness: 110, damping: 28, mass: 0.35 })
+  useLayoutEffect(() => {
+    if (isProjectCaseStudy || isResumePage || window.location.hash !== "#projects") return undefined
+    const frame = window.requestAnimationFrame(() => {
+      const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
+      document.getElementById("projects")?.scrollIntoView({ block: "start", behavior })
+    })
+    return () => window.cancelAnimationFrame(frame)
+  }, [isProjectCaseStudy, isResumePage])
   if (isResumePage) return (
     <main id="top" className="resume-route" data-theme={theme}>
       <NetworkBackground theme={theme} />
@@ -78,17 +103,17 @@ function App() {
         transition={{ duration: reduceMotion ? 0 : 0.55, ease: "easeOut" }}
       >
         <div className="brand-lockup">
-            <a href={isBankMarketingCaseStudy ? "/#top" : "#top"} className="brand" aria-label="DM Portfolio home">
+            <a href={isProjectCaseStudy ? "/#top" : "#top"} className="brand" aria-label="DM Portfolio home">
             <span className="brand-initial">D</span><span className="brand-outline">M</span><span className="brand-period">.</span>
           </a>
           <span className="brand-tagline">Curious by design. Building with purpose.</span>
         </div>
 
         <div className="nav-links">
-          <a href={isBankMarketingCaseStudy ? "/#top" : "#top"}>Home</a>
-          <a href={isBankMarketingCaseStudy ? "/#projects" : "#projects"}>Work</a>
-          <a href={isBankMarketingCaseStudy ? "/#experience" : "#experience"}>Experience</a>
-          <a href={isBankMarketingCaseStudy ? "/#contact" : "#contact"}>Contact</a>
+          <a href={isProjectCaseStudy ? "/#top" : "#top"}>Home</a>
+          <a href={isProjectCaseStudy ? "/#projects" : "#projects"}>Work</a>
+          <a href={isProjectCaseStudy ? "/#experience" : "#experience"}>Experience</a>
+          <a href={isProjectCaseStudy ? "/#contact" : "#contact"}>Contact</a>
         </div>
 
         <div className="nav-tools">
@@ -113,7 +138,17 @@ function App() {
         </div>
       </motion.nav>
 
-      {isBankMarketingCaseStudy ? <BankMarketingCaseStudy /> : <>
+      {isProjectCaseStudy ? (
+        isBankMarketingCaseStudy ? <BankMarketingCaseStudy /> :
+        isBankFraudAnalyticsCaseStudy ? <BankFraudAnalyticsCaseStudy /> :
+        isJarvisBhaiuCaseStudy ? <JarvisBhaiuCaseStudy /> :
+        isSmartFileOrganizerCaseStudy ? <SmartFileOrganizerCaseStudy /> :
+        isSalesFlowCaseStudy ? <SalesFlowCaseStudy /> :
+        isCoffeeMachineManagementCaseStudy ? <CoffeeMachineManagementCaseStudy /> :
+        isPowerPlatformSalesManagementCaseStudy ? <PowerPlatformSalesManagementCaseStudy /> :
+        isCopilotStudioSalesAssistantCaseStudy ? <SalesAssistantCaseStudy /> :
+        <FootballPlayerShowcaseCaseStudy />
+      ) : <>
       <section className="hero">
         <svg className="hero-light-traces" viewBox="0 0 1440 800" preserveAspectRatio="none" aria-hidden="true">
           <defs>

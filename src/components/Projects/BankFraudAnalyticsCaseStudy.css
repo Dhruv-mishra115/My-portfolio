@@ -1,0 +1,147 @@
+.bank-fraud-case .bank-fraud-subtitle {
+  max-width: 650px;
+  margin: 15px 0 0;
+  color: var(--case-ink);
+  font-size: clamp(15px, 1.5vw, 18px);
+  font-weight: 500;
+  line-height: 1.55;
+}
+
+.bank-fraud-case .case-lede { margin-top: 12px; }
+.bank-fraud-case .case-cover img { width: 94%; max-height: 390px; object-fit: contain; }
+.bank-fraud-publication { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 20px; color: var(--case-ink); font-size: 11px; }
+.bank-fraud-publication > span { width: 7px; height: 7px; flex: 0 0 7px; border-radius: 50%; background: #9eaf79; box-shadow: 0 0 8px rgba(158, 175, 121, .3); }
+.bank-fraud-publication small { margin-left: 5px; color: var(--case-muted); font-size: 10px; }
+.bank-fraud-prose { max-width: 860px; }
+
+.bank-fraud-case .bank-fraud-dashboard-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.bank-fraud-case .bank-fraud-screenshot { padding: 9px; }
+.bank-fraud-case .bank-fraud-screenshot .case-screenshot-frame { background: rgba(0, 0, 0, .18); }
+.bank-fraud-case .bank-fraud-screenshot .case-screenshot-frame img { width: 100%; height: auto; object-fit: contain; }
+.bank-fraud-case .bank-fraud-model-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
+.bank-fraud-table-list { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 4px 0 18px; list-style: none; }
+.bank-fraud-table-list li { display: inline-flex; align-items: center; gap: 7px; padding: 8px 10px; border: 1px solid var(--case-line); border-radius: 5px; color: var(--case-ink); background: var(--case-panel); font-size: 11px; }
+.bank-fraud-table-list svg { width: 14px; height: 14px; color: var(--case-accent); stroke-width: 1.7; }
+.bank-fraud-calculation-note { max-width: 900px; margin-bottom: 15px; }
+
+.bank-fraud-function-section .case-gallery-intro,
+.bank-fraud-workflow-section .case-gallery-intro { max-width: 850px; margin: 0; }
+.bank-fraud-function-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; margin-top: 18px; }
+.bank-fraud-function-grid > article { display: grid; grid-template-columns: 21px minmax(0, 1fr); gap: 12px; padding: 17px; border: 1px solid var(--case-line); border-radius: 6px; background: var(--case-panel); }
+.bank-fraud-function-grid > article > svg { width: 18px; height: 18px; margin-top: 1px; color: var(--case-accent); stroke-width: 1.7; }
+.bank-fraud-function-grid h3 { margin: 0 0 6px; color: var(--case-ink); font-size: 13px; font-weight: 500; }
+.bank-fraud-function-grid p { margin: 0; color: var(--case-muted); font-size: 12px; line-height: 1.65; }
+.bank-fraud-interaction-note { display: flex; align-items: flex-start; gap: 11px; margin: 13px 0 0; padding: 13px 15px; border-left: 2px solid var(--case-accent); color: var(--case-muted); background: var(--case-chip); }
+.bank-fraud-interaction-note svg { width: 16px; height: 16px; flex: 0 0 16px; color: var(--case-accent); }
+.bank-fraud-interaction-note p { margin: 0; font-size: 12px; line-height: 1.65; }
+
+.bank-fraud-workflow { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; padding: 0; margin: 4px 0 0; list-style: none; }
+.bank-fraud-workflow li { position: relative; min-width: 0; min-height: 112px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 13px 11px; border: 1px solid var(--case-line); border-radius: 5px; background: var(--case-panel); }
+.bank-fraud-workflow li > span { color: var(--case-accent); font: 10px var(--mono); }
+.bank-fraud-workflow li > strong { color: var(--case-ink); font-size: 11px; font-weight: 500; line-height: 1.5; }
+.bank-fraud-workflow li > svg { position: absolute; z-index: 1; top: 50%; right: -13px; width: 17px; height: 17px; padding: 2px; color: var(--case-accent); background: var(--case-panel); transform: translateY(-50%); }
+.bank-fraud-workflow li:last-child > svg { display: none; }
+.bank-fraud-fabric-note { margin: 15px 0 0; color: var(--case-muted); font-size: 11px; line-height: 1.6; }
+
+.bank-fraud-learnings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.bank-fraud-learnings > article { display: grid; grid-template-columns: 28px 18px minmax(0, 1fr); align-items: start; gap: 10px; padding: 15px; border: 1px solid var(--case-line); border-radius: 5px; background: var(--case-panel); }
+.bank-fraud-learnings > article > span { color: var(--case-accent); font: 10px var(--mono); }
+.bank-fraud-learnings > article > svg { width: 17px; height: 17px; color: var(--case-accent); stroke-width: 1.7; }
+.bank-fraud-learnings p { margin: 0; color: var(--case-ink); font-size: 12px; line-height: 1.6; }
+.bank-fraud-footer { align-items: center; gap: 12px; color: var(--case-muted); font-size: 11px; }
+
+.bank-fraud-case {
+  --bank-fraud-hover-gold: #d7b97d;
+  --bank-fraud-hover-glow: rgba(215, 185, 125, .16);
+  --bank-fraud-hover-border: rgba(215, 185, 125, .5);
+}
+
+#top[data-theme="light"] .bank-fraud-case {
+  --bank-fraud-hover-gold: #96743c;
+  --bank-fraud-hover-glow: rgba(150, 116, 60, .12);
+  --bank-fraud-hover-border: rgba(150, 116, 60, .44);
+}
+
+.bank-fraud-case .case-technologies li {
+  transform-origin: center;
+  transition: transform 180ms cubic-bezier(.2, .8, .2, 1), color 180ms ease, border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.bank-fraud-table-list li {
+  transition: transform 180ms cubic-bezier(.2, .8, .2, 1), color 180ms ease, border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.bank-fraud-function-grid > article {
+  outline: none;
+  transition: transform 190ms cubic-bezier(.2, .8, .2, 1), border-color 190ms ease, box-shadow 190ms ease, background-color 190ms ease;
+}
+
+.bank-fraud-function-grid > article > svg,
+.bank-fraud-learnings > article > svg {
+  transition: color 190ms ease, filter 190ms ease, transform 190ms ease;
+}
+
+.bank-fraud-interaction-note { min-height: 56px; align-items: center; }
+.bank-fraud-interaction-note p { animation: bank-fraud-context-in 180ms ease both; }
+@keyframes bank-fraud-context-in { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+
+.bank-fraud-workflow-surface { position: relative; display: flow-root; min-width: 0; }
+.bank-fraud-workflow-connections { position: absolute; z-index: 0; inset: 0; width: 100%; height: 100%; overflow: visible; color: var(--case-warm); pointer-events: none; }
+.bank-fraud-workflow-connections > path { fill: none; stroke: currentColor; stroke-width: 1; stroke-opacity: .22; vector-effect: non-scaling-stroke; }
+.bank-fraud-workflow-connections > .bank-fraud-workflow-active-route { stroke: var(--bank-fraud-hover-gold); stroke-width: 1.6; stroke-opacity: .48; filter: drop-shadow(0 0 3px var(--bank-fraud-hover-glow)); }
+.bank-fraud-workflow-pulse { fill: var(--bank-fraud-hover-gold); filter: drop-shadow(0 0 4px var(--bank-fraud-hover-gold)) drop-shadow(0 0 8px var(--bank-fraud-hover-glow)); }
+.bank-fraud-workflow > li { position: relative; z-index: 1; outline: none; transition: transform 190ms cubic-bezier(.2, .8, .2, 1), border-color 190ms ease, box-shadow 190ms ease, background-color 190ms ease; }
+.bank-fraud-workflow > li:focus-visible,
+.bank-fraud-function-grid > article:focus-visible { outline: 2px solid var(--bank-fraud-hover-gold); outline-offset: 3px; }
+
+.bank-fraud-learnings > article {
+  transition: transform 190ms cubic-bezier(.2, .8, .2, 1), border-color 190ms ease, box-shadow 190ms ease, background-color 190ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .bank-fraud-case .case-technologies li:hover,
+  .bank-fraud-table-list li:hover { transform: translateY(-1px) scale(1.035); border-color: var(--bank-fraud-hover-border); color: var(--bank-fraud-hover-gold); background-color: var(--bank-fraud-hover-glow); box-shadow: 0 0 13px var(--bank-fraud-hover-glow); }
+  .bank-fraud-function-grid > article:hover,
+  .bank-fraud-function-grid > article.is-active,
+  .bank-fraud-workflow > li:hover,
+  .bank-fraud-workflow > li.is-active,
+  .bank-fraud-learnings > article:hover { transform: translateY(-2px) scale(1.012); border-color: var(--bank-fraud-hover-border); box-shadow: 0 8px 20px rgba(0, 0, 0, .12), 0 0 15px var(--bank-fraud-hover-glow); }
+  .bank-fraud-function-grid > article:hover > svg,
+  .bank-fraud-function-grid > article.is-active > svg,
+  .bank-fraud-learnings > article:hover > svg { color: var(--bank-fraud-hover-gold); filter: drop-shadow(0 0 5px var(--bank-fraud-hover-glow)); transform: scale(1.04); }
+}
+
+@media (max-width: 1080px) {
+  .bank-fraud-case .bank-fraud-model-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bank-fraud-workflow { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .bank-fraud-workflow li:nth-child(4) > svg { display: none; }
+}
+
+@media (max-width: 760px) {
+  .bank-fraud-case .bank-fraud-dashboard-grid,
+  .bank-fraud-case .bank-fraud-model-grid,
+  .bank-fraud-function-grid,
+  .bank-fraud-learnings { grid-template-columns: 1fr; }
+  .bank-fraud-workflow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bank-fraud-workflow li > svg { display: none; }
+  .bank-fraud-publication small { flex-basis: 100%; margin-left: 15px; }
+}
+
+@media (max-width: 480px) {
+  .bank-fraud-workflow { grid-template-columns: 1fr; }
+  .bank-fraud-workflow li { min-height: 0; display: grid; grid-template-columns: 28px minmax(0, 1fr); align-items: center; gap: 10px; }
+  .bank-fraud-workflow li > strong { font-size: 12px; }
+  .bank-fraud-case .case-technologies { gap: 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bank-fraud-case *, .bank-fraud-case *::before, .bank-fraud-case *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+  .bank-fraud-workflow-pulse { display: none; }
+  .bank-fraud-function-grid > article:hover,
+  .bank-fraud-function-grid > article.is-active,
+  .bank-fraud-workflow > li:hover,
+  .bank-fraud-workflow > li.is-active,
+  .bank-fraud-learnings > article:hover,
+  .bank-fraud-case .case-technologies li:hover,
+  .bank-fraud-table-list li:hover { transform: none; }
+}

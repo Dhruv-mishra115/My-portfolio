@@ -1,0 +1,120 @@
+.smart-file-organizer-case .sfo-architecture { min-width: 0; margin: 0; }
+.sfo-architecture-diagram { display: grid; grid-template-columns: minmax(0, 1fr); align-items: stretch; }
+.sfo-architecture-node { position: relative; z-index: 1; min-width: 0; min-height: 76px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; padding: 12px 16px; border: 1px solid var(--case-line); border-radius: 5px; color: var(--case-ink); text-align: center; background: var(--case-panel); transform: perspective(900px) rotateX(var(--pointer-tilt-x, 0deg)) rotateY(var(--pointer-tilt-y, 0deg)) translateZ(var(--pointer-depth, 0px)) scale(var(--pointer-scale, 1)); transform-style: preserve-3d; transition: transform var(--pointer-transition, 240ms) cubic-bezier(.22, 1, .36, 1), border-color 220ms ease, box-shadow 220ms ease; }
+.sfo-architecture-node:focus-visible { outline: 2px solid var(--case-accent); outline-offset: 3px; }
+.sfo-architecture-node > strong { font-size: 14px; font-weight: 500; line-height: 1.35; }
+.sfo-architecture-node > span:last-child { color: var(--case-muted); font-size: 11px; line-height: 1.45; }
+.sfo-architecture-node > code { color: var(--case-accent); font: 12px var(--mono); }
+.sfo-architecture-user { width: min(100%, 320px); min-height: 64px; justify-self: center; }
+.sfo-architecture-interfaces,
+.sfo-architecture-outputs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.sfo-architecture-outputs { width: min(100%, 760px); grid-template-columns: repeat(2, minmax(0, 1fr)); justify-self: center; }
+.sfo-architecture-engine { width: min(100%, 660px); min-height: 86px; justify-self: center; border-color: color-mix(in srgb, var(--case-accent) 48%, var(--case-line)); background: color-mix(in srgb, var(--case-accent) 7%, var(--case-panel)); }
+.sfo-architecture-connectors { height: 44px; }
+.sfo-architecture-connectors svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.sfo-architecture-connectors path { fill: none; stroke: color-mix(in srgb, var(--case-accent) 70%, var(--case-line)); stroke-width: 1.4; vector-effect: non-scaling-stroke; }
+.sfo-architecture-connectors marker path { fill: var(--case-accent); stroke: none; }
+.sfo-flow-particle { fill: var(--case-particle); opacity: 0; filter: drop-shadow(0 0 3px color-mix(in srgb, var(--case-particle) 70%, transparent)); pointer-events: none; }
+.sfo-architecture-diagram[data-flow-source="users"] .sfo-flow-users,
+.sfo-architecture-diagram[data-flow-source="engine"] .sfo-flow-engine,
+.sfo-architecture-diagram[data-flow-source="cli"] .sfo-flow-engine,
+.sfo-architecture-diagram[data-flow-source="gui"] .sfo-flow-engine,
+.sfo-architecture-diagram[data-flow-source="watcher"] .sfo-flow-engine,
+.sfo-architecture-diagram[data-flow-source="cli"] .sfo-flow-cli,
+.sfo-architecture-diagram[data-flow-source="gui"] .sfo-flow-gui,
+.sfo-architecture-diagram[data-flow-source="watcher"] .sfo-flow-watcher { opacity: 1; }
+.sfo-architecture-interfaces .sfo-architecture-node { min-height: 86px; }
+.sfo-architecture-outputs .sfo-architecture-node { min-height: 76px; }
+.sfo-architecture figcaption { margin-top: 13px; }
+
+.sfo-feature-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.sfo-feature-card { position: relative; isolation: isolate; min-width: 0; overflow: hidden; padding: 20px; border: 1px solid var(--case-line); border-radius: 5px; color: var(--case-ink); background: var(--case-panel); transition: border-color 240ms ease, box-shadow 240ms ease; }
+.sfo-feature-card::before { position: absolute; z-index: -1; inset: 0; border-radius: inherit; background: radial-gradient(ellipse 300px 220px at var(--glow-x, 50%) var(--glow-y, 50%), color-mix(in srgb, var(--case-accent) 12%, transparent), transparent 72%); content: ""; opacity: 0; pointer-events: none; transition: opacity 280ms ease; }
+.sfo-feature-card > * { position: relative; z-index: 1; }
+.sfo-feature-card h3 { margin: 13px 0 8px; font-size: 16px; font-weight: 500; line-height: 1.35; }
+.sfo-feature-card p { margin: 0; color: var(--case-muted); font-size: 12px; line-height: 1.7; }
+.sfo-screenshot-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.sfo-results-layout .case-metrics { grid-template-columns: minmax(0, 250px); align-content: start; }
+.sfo-results-layout .case-metrics > div { min-height: 132px; }
+.sfo-results-layout .case-metrics strong { font-size: 27px; }
+.sfo-test-areas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 18px; margin: 16px 0 0; padding: 0; color: var(--case-muted); font-size: 12px; line-height: 1.5; list-style: none; }
+.sfo-test-areas li { position: relative; padding-left: 14px; }
+.sfo-test-areas li::before { position: absolute; top: .58em; left: 0; width: 5px; height: 5px; border-radius: 50%; background: var(--case-accent); content: ""; }
+.sfo-future-grid { align-items: stretch; }
+.sfo-roadmap-note { margin: 18px 0 0; padding: 12px 14px; border-left: 2px solid var(--case-accent); color: var(--case-muted); font-size: 12px; line-height: 1.65; background: color-mix(in srgb, var(--case-panel) 78%, transparent); }
+.sfo-reflection-grid { align-items: stretch; }
+.sfo-interactive-reflection { display: flex; flex-direction: column; min-height: 100%; }
+.sfo-interactive-reflection h3 { font-family: "Segoe Script", "Apple Chancery", cursive; font-size: clamp(23px, 2.2vw, 29px); font-style: normal; line-height: 1.25; }
+.sfo-learning-copy { display: grid; gap: 12px; }
+.sfo-learning-copy p { margin: 0; color: var(--case-muted); font-size: 12px; line-height: 1.7; }
+.sfo-interactive-reflection .case-future-list { margin-top: 2px; }
+.sfo-implementation-scroll { max-height: 420px; }
+.sfo-implementation-scroll .case-implementation-list { padding-right: 2px; }
+.sfo-implementation-scroll::-webkit-scrollbar { width: 6px; }
+.sfo-implementation-scroll::-webkit-scrollbar-thumb { border-radius: 8px; background: color-mix(in srgb, var(--case-accent) 30%, transparent); }
+.sfo-implementation-scroll::-webkit-scrollbar-track { background: transparent; }
+.smart-file-organizer-case .case-overview .case-prose > p { transform-origin: left center; transition: transform 240ms ease, color 240ms ease, text-shadow 240ms ease; }
+.smart-file-organizer-case .case-technologies li { position: relative; transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease, color 200ms ease; }
+
+@media (max-width: 1080px) {
+  .sfo-feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sfo-screenshot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sfo-implementation-scroll { max-height: 400px; }
+}
+@media (max-width: 760px) {
+  .sfo-architecture-interfaces { grid-template-columns: minmax(0, 1fr); gap: 9px; }
+  .sfo-architecture-connectors { position: relative; height: 32px; }
+  .sfo-architecture-connectors svg { display: none; }
+  .sfo-architecture-connectors::before { position: absolute; top: 0; left: 50%; width: 1px; height: 100%; background: var(--case-accent); content: ""; opacity: .7; }
+  .sfo-architecture-connectors::after { position: absolute; bottom: 1px; left: calc(50% - 4px); width: 7px; height: 7px; border-right: 1px solid var(--case-accent); border-bottom: 1px solid var(--case-accent); content: ""; transform: rotate(45deg); }
+  .sfo-feature-grid { grid-template-columns: minmax(0, 1fr); }
+  .sfo-test-areas { grid-template-columns: minmax(0, 1fr); }
+  .sfo-reflection-grid { grid-template-columns: minmax(0, 1fr); }
+  .sfo-interactive-reflection { min-height: 0; }
+  .sfo-implementation-scroll { max-height: min(420px, 58vh); }
+}
+@media (max-width: 640px) {
+  .sfo-architecture-node { min-height: 72px; }
+  .sfo-architecture-engine { min-height: 86px; }
+  .sfo-results-layout .case-metrics { grid-template-columns: minmax(0, 1fr); }
+  .sfo-roadmap-note { min-height: 140px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sfo-architecture-node,
+  .sfo-feature-card,
+  .sfo-interactive-reflection,
+  .smart-file-organizer-case .case-overview .case-prose > p,
+  .smart-file-organizer-case .case-technologies li { transition: none; }
+  .sfo-architecture-node:hover,
+  .sfo-feature-card:hover,
+  .sfo-interactive-reflection:hover,
+  .smart-file-organizer-case .case-overview .case-prose > p:hover,
+  .smart-file-organizer-case .case-technologies li:hover { transform: none; }
+  .sfo-flow-particle { display: none; }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .sfo-interactive-reflection:hover { transform: none; border-color: var(--case-line); box-shadow: none; }
+  .sfo-interactive-reflection:hover::after { opacity: 0; }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sfo-architecture-node:hover,
+  .sfo-architecture-node:focus-visible { transform: perspective(900px) rotateX(var(--pointer-tilt-x, 0deg)) rotateY(var(--pointer-tilt-y, 0deg)) translateZ(var(--pointer-depth, 0px)) scale(var(--pointer-scale, 1)) translateY(-1px); border-color: color-mix(in srgb, var(--case-accent) 48%, var(--case-line)); box-shadow: 0 9px 22px rgba(0,0,0,.15); }
+  .sfo-feature-card:hover::before,
+  .sfo-feature-card:focus-within::before { opacity: 1; }
+  .sfo-feature-card:hover,
+  .sfo-feature-card:focus-within { border-color: color-mix(in srgb, var(--case-accent) 38%, var(--case-line)); box-shadow: 0 8px 20px rgba(0,0,0,.1); }
+.sfo-interactive-reflection:hover,
+.sfo-interactive-reflection:focus-within { transform: perspective(1000px) rotateX(var(--pointer-tilt-x, 0deg)) rotateY(var(--pointer-tilt-y, 0deg)) translateZ(var(--pointer-depth, 0px)) scale(var(--pointer-scale, 1)) translateY(-1.5px); box-shadow: 0 9px 20px rgba(0,0,0,.16), 0 0 14px color-mix(in srgb, var(--case-accent) 8%, transparent); }
+  .sfo-interactive-reflection:hover::after,
+  .sfo-interactive-reflection:focus-within::after { opacity: .55; }
+  .smart-file-organizer-case .case-overview .case-prose > p:hover,
+  .smart-file-organizer-case .case-overview .case-prose > p:focus-visible { transform: scale(1.008); color: var(--case-ink); text-shadow: 0 0 15px color-mix(in srgb, var(--case-accent) 16%, transparent); }
+  .smart-file-organizer-case .case-technologies li:hover,
+  .smart-file-organizer-case .case-technologies li:focus-visible { transform: scale(1.04); border-color: var(--case-accent-line); color: var(--case-ink); box-shadow: 0 0 12px var(--case-accent-glow); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sfo-architecture-diagram[data-flow-source] .sfo-flow-particle { display: none; }
+}
